@@ -196,7 +196,10 @@ html:not(.js) .dr { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page { scroll-behavior: auto; }
-  * { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+  * { animation: none !important; transition: none !important; }
+  .js .rise { opacity: 1; transform: none; }
+  .dr { stroke-dashoffset: 0; }
+  .hint { animation: none; }
 }
 
 .js .pcard.rise { transition: opacity .7s var(--pen) var(--d, 0s), transform .25s var(--pen); }
@@ -209,3 +212,7 @@ html:not(.js) .dr { stroke-dasharray: none; stroke-dashoffset: 0; }
   .sb { flex: none; }
   .win { height: 100%; }
 }
+
+picture { display: block; }
+html:not(.js) .wob { border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.page:focus-visible { outline-offset: -6px; }

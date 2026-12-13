@@ -144,6 +144,7 @@
       .catch(function () {});
   }
 
+  try { sessionStorage.removeItem('aere-wipe'); } catch (e) {} /* a leftover flag from the keyboard site's page wipe */
   $$('.win').forEach(initWin);
   initDownloads();
 })();
