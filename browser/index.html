@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aere Browser: a calm, hand-drawn browser for the Mac</title>
+  <meta name="description" content="Aere Browser is a native macOS browser with Spaces, vertical tabs, a Command Bar, Split View and Peek, built on system WebKit and drawn like a sketchbook. Free and open source.">
+  <link rel="canonical" href="https://aere.sanskar.dev/browser/">
+  <meta property="og:title" content="Aere Browser: a calm, hand-drawn browser for the Mac">
+  <meta property="og:description" content="Aere Browser is a native macOS browser with Spaces, vertical tabs, a Command Bar, Split View and Peek, built on system WebKit and drawn like a sketchbook. Free and open source.">
+  <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/browser-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../brand.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__aere)document.documentElement.classList.remove('js')},2500);</script>
+  <script src="../brand.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="chk" width="3" height="3" patternUnits="userSpaceOnUse"><rect class="chk" width="1.5" height="1.5"/><rect class="chk" x="1.5" y="1.5" width="1.5" height="1.5"/></pattern></defs></svg>
+
+<div class="win">
+  <aside class="sb">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="url" aria-hidden="true"><span>aere.sanskar.dev</span><b>/browser</b></div>
+    <nav aria-label="Sections">
+      <h4>Pinned</h4>
+        <a class="tab on" href="#top" data-sec="top"><i>B</i>Aere Browser</a>
+        <a class="tab" href="#spaces" data-sec="spaces"><i>1</i>Spaces</a>
+        <a class="tab" href="#command-bar" data-sec="command-bar"><i>2</i>Command Bar</a>
+        <a class="tab" href="#split-view" data-sec="split-view"><i>3</i>Split View</a>
+        <a class="tab" href="#peek" data-sec="peek"><i>4</i>Peek</a>
+        <a class="tab" href="#more" data-sec="more"><i>+</i>And more</a>
+        <a class="tab" href="#download" data-sec="download"><i>↓</i>Download</a>
+      <h4>Today</h4>
+        <a class="tab ext" href="../"><i>←</i>All of Aere</a>
+        <a class="tab ext" href="../keyboard/"><i>K</i>Aere Keyboard</a>
+        <a class="tab ext" href="https://github.com/sskarz/aere-browser"><i>↗</i>Browser on GitHub</a>
+        <a class="tab ext" href="../privacy.html"><i>·</i>Privacy</a>
+    </nav>
+    <div class="dots" role="group" aria-label="Spaces"><button type="button" data-sp="coral" style="background:var(--coral)" aria-label="Coral Space" class="on"></button><button type="button" data-sp="blue" style="background:var(--blue)" aria-label="Blue Space"></button><button type="button" data-sp="green" style="background:var(--green)" aria-label="Green Space"></button><button type="button" data-sp="sun" style="background:var(--sun)" aria-label="Yellow Space"></button></div>
+  </aside>
+  <main class="page" id="main" tabindex="0" aria-label="Aere Browser">
+    <section class="sec" id="top" data-url="/browser" data-sp="coral" aria-labelledby="top-t">
+      <p class="tag rise">macOS 26 · free · open source · beta</p>
+      <h1 id="top-t" class="rise" style="--d:.08s">The browser<br>you're <span class="under">using.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="dr" pathLength="1" d="M4 12 C60 4 120 16 180 8 S260 10 296 6"/></svg></span></h1>
+      <p class="l rise" style="--d:.2s">Scroll this page. The sidebar, the colors and the address bar are doing what Aere Browser does: Spaces that repaint the window, one bar for everything, pages side by side.</p>
+      <div class="row rise" style="--d:.3s"><a class="btn" href="https://github.com/sskarz/aere-browser/releases/latest" data-dmg>Download for macOS</a><a class="btn ghost" href="https://github.com/sskarz/aere-browser">View on GitHub</a></div>
+      <picture class="rise" style="--d:.4s"><source media="(prefers-color-scheme: dark)" srcset="../assets/browser-hero-dark.png"><img class="shot" src="../assets/browser-hero-light.png" alt="Aere Browser with a coral Space, a pinned folder and a page open" loading="lazy" width="1600" height="1000"></picture>
+    </section>
+    <section class="sec" id="spaces" data-url="/browser/spaces" data-sp="blue" aria-labelledby="spaces-t">
+      <p class="tag rise">Spaces</p>
+      <h2 id="spaces-t" class="rise" style="--d:.08s">A color for every<br>kind of day.</h2>
+      <p class="l rise" style="--d:.2s">Each Space has its own pinned tabs, Today tabs, color and, if you like, profile. Swipe with two fingers on the sidebar and the next Space's live page pushes in beside the current one, with no reload.</p>
+      <p class="small rise" style="--d:.3s">Pick up to three colors in a harmony, set the intensity and grain, and choose a light or dark sidebar. Sidebar text always keeps a 7 : 1 contrast.</p>
+      <p class="hand rise" style="--d:.4s">← try the colored dots in the sidebar</p>
+    </section>
+    <section class="sec" id="command-bar" data-url="/browser/command-bar" data-sp="green" aria-labelledby="command-bar-t">
+      <p class="tag rise">Command Bar</p>
+      <h2 id="command-bar-t" class="rise" style="--d:.08s">One bar for everything.</h2>
+      <p class="l rise" style="--d:.2s">⌘T or ⌘L opens it. Open tabs, pinned tabs, history, Spaces, commands and search, ranked as you type.</p>
+      <div class="cmd rise" style="--d:.3s" data-cmd data-words="field,new space,history" aria-hidden="true"><div class="q"><span class="ty"></span><i class="cur"></i></div><div class="res"><div><span>Field Notes</span><small>tab · Work</small></div><div><span>New Space</span><small>command</small></div><div><span>Fieldwork recipes</span><small>history</small></div></div></div>
+    </section>
+    <section class="sec" id="split-view" data-url="/browser/split-view" data-sp="sun" aria-labelledby="split-view-t">
+      <p class="tag rise">Split View</p>
+      <h2 id="split-view-t" class="rise" style="--d:.08s">Two to four pages,<br>one card.</h2>
+      <p class="l rise" style="--d:.2s">Side by side, stacked or in a 2 × 2 grid. Drag a tab from the sidebar onto the page to add a pane.</p>
+      <div class="panes l2 rise" style="--d:.3s" data-panes aria-hidden="true"><div>Docs</div><div>Notes</div><div>Mail</div><div>Maps</div></div>
+    </section>
+    <section class="sec" id="peek" data-url="/browser/peek" data-sp="coral" aria-labelledby="peek-t">
+      <p class="tag rise">Peek</p>
+      <h2 id="peek-t" class="rise" style="--d:.08s">Look, don't leave.</h2>
+      <p class="l rise" style="--d:.2s">⇧-click a link to open it in a card over the page. Expand it into a tab without reloading, or let it fall away.</p>
+      <div class="peek rise" style="--d:.3s" data-peek aria-hidden="true"><b>Why the best tools feel like paper</b><div class="ln"></div><div class="ln" style="width:70%"></div><p>Read the <a>sketchbook essay</a> next.</p><div class="card">Sketchbook essay<div class="ln" style="margin-top:14px"></div><div class="ln" style="width:60%"></div></div></div>
+    </section>
+    <section class="sec" id="more" data-url="/browser/more" data-sp="blue" aria-labelledby="more-t">
+      <p class="tag rise">And more</p>
+      <h2 id="more-t" class="rise" style="--d:.08s">Out of the way,<br>until you need it.</h2>
+      <p class="l rise" style="--d:.2s">⌘S hides the sidebar and the page fills the window; touch the edge and it floats back. The Agent pane (⇧⌘A) docks a coding agent beside the page, and the miniplayer keeps video in view.</p>
+    </section>
+    <section class="sec" id="download" data-url="/browser/download" data-sp="green" aria-labelledby="download-t">
+      <h2 id="download-t" class="rise">Try it. It's free.</h2>
+      <p class="l rise" style="--d:.1s">Aere Browser needs macOS 26 or later. It is young and used every day by its author, so expect a few rough edges and please report them. GPLv3.</p>
+      <div class="row rise" style="--d:.2s"><a class="btn" href="https://github.com/sskarz/aere-browser/releases/latest" data-dmg>Download for macOS</a><a class="btn ghost" href="https://github.com/sskarz/aere-browser/issues">Report a bug</a></div>
+      <p class="foot rise" style="--d:.3s"><a href="../">All of Aere</a><a href="../keyboard/">Aere Keyboard</a><a href="https://github.com/sskarz/aere-keyboard">Keyboard on GitHub</a><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><a href="https://github.com/sskarz/aere-browser">GitHub</a></p>
+    </section>
+    <div class="hint" aria-hidden="true">scroll · the sidebar follows you</div>
+  </main>
+</div>
+<script>window.__aere=1;</script>
+</body>
+</html>
