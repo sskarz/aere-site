@@ -124,5 +124,26 @@
     var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { $$('.sec.in .wob', page).forEach(buildWob); }, 200); });
   }
 
+  /* Download buttons always point at the newest .dmg: ask GitHub for the latest release and use its dmg asset.
+     Until that answers (or if it fails, e.g. rate limit or offline) they keep the releases/latest page. */
+  function initDownloads() {
+    var links = $$('a[data-dmg]');
+    if (!links.length) return;
+    function apply(url, ver) { links.forEach(function (a) { a.href = url; if (ver) a.setAttribute('title', 'Aere Browser ' + ver); }); }
+    try { var c = JSON.parse(sessionStorage.getItem('aere-dmg') || 'null'); if (c && c.url) apply(c.url, c.ver); } catch (e) {}
+    if (!window.fetch) return;
+    fetch('https://api.github.com/repos/sskarz/aere-browser/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (rel) {
+        var a = (rel.assets || []).filter(function (x) { return /\.dmg$/i.test(x.name); })[0];
+        if (!a) return;
+        var ver = (rel.tag_name || '').replace(/^v/, '');
+        apply(a.browser_download_url, ver);
+        try { sessionStorage.setItem('aere-dmg', JSON.stringify({ url: a.browser_download_url, ver: ver })); } catch (e) {}
+      })
+      .catch(function () {});
+  }
+
   $$('.win').forEach(initWin);
+  initDownloads();
 })();
