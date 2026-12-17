@@ -9,7 +9,7 @@
 /* ---------- hero with the thread art ---------- */
 .hero2 { padding-block: clamp(28px, 6vw, 72px) 0; }
 .hero2 .wrap { display: grid; gap: 18px; align-items: center; }
-.hero2 h1 { font-size: clamp(44px, 9.4vw, 96px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 .3em; }
+.hero2 h1 { font-size: clamp(42px, 7vw, 82px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 .3em; }
 .hero2 h1 .red { color: var(--accent); }
 .hero2 .sub { max-width: 34ch; }
 .hero2 .cta { margin-top: 22px; }
@@ -226,3 +226,34 @@
 .faq summary::after { content: "+"; font: 700 22px var(--round); color: var(--accent); }
 .faq details[open] summary::after { content: "\2212"; }
 .faq p { margin: 10px 0 2px; color: var(--ink-2); }
+
+/* ---------- browser page v3: hero copy over the live window ---------- */
+.hero3 { padding-block: clamp(22px, 4vw, 48px) 0; }
+.hero3 h1 { font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -.025em; margin: 0; }
+.hero3 h1 .red { color: var(--accent); }
+.hero3 .sub { max-width: 40ch; margin: 0; }
+.hero3 .cta { margin-top: 20px; }
+.hero3-copy { display: grid; gap: 18px 48px; align-items: end; margin-bottom: clamp(24px, 4vw, 40px); }
+@media (min-width: 980px) { .hero3-copy { grid-template-columns: 1.1fr 1fr; } }
+.ident { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .ident { grid-template-columns: 5fr 7fr; gap: 56px; } }
+.real { margin: 0; padding: 10px; }
+.real video { display: block; width: 100%; height: auto; border-radius: 10px; background: #F7F5EF; aspect-ratio: 16 / 10; }
+.real figcaption { font-size: 18px; color: var(--ink-2); padding: 8px 4px 0; }
+.also { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 20px 22px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .also { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .also { grid-template-columns: repeat(4, 1fr); } }
+.also li { padding: 16px 18px; }
+.also h3 { font-size: 20px; margin: 0 0 4px; }
+.also p { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+/* home: real screenshots of both apps */
+.shots { position: relative; margin: 0; padding: 0 9% 12% 0; }
+.shots .mac { display: block; }
+.shots .mac img { display: block; width: 100%; height: auto; }
+.shots .ph { position: absolute; right: 0; bottom: 0; width: 30%; display: block; transform: rotate(3deg); transition: transform .25s var(--pen); }
+.shots .ph:hover { transform: rotate(1deg) translateY(-4px); }
+.shots .ph img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.shots figcaption { position: absolute; left: 4%; bottom: 1%; font-size: 20px; color: var(--ink-2); }
+.hero3 .try-note { margin-top: 4px; }
+@media (max-width: 700px) { .aw-stage + .tour::before { content: "Tip: it’s the full window, scaled down. It’s more fun on a bigger screen."; font-size: 14px; color: var(--ink-2); } }
