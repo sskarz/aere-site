@@ -33,6 +33,9 @@
     open: '<path d="M9.8 6.2l5.8 5.8-5.8 5.8"/>',
     hist: '<path d="M14.2 6.2 8.4 12l5.8 5.8"/>',
     out: '<path d="M10 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V14"/><path d="M13 5h6v6M19 5l-8 8"/>',
+    clock: '<circle cx="12" cy="12" r="7.2"/><path d="M12 8v4.4l2.8 1.8"/>',
+    expand: '<path d="M13.5 5.5h5v5M18.5 5.5 13 11M10.5 18.5h-5v-5M5.5 18.5 11 13"/>',
+    down: '<path d="M7.5 10 12 14.5 16.5 10"/>',
     undo: '<path d="M9 8.5 5.5 12 9 15.5"/><path d="M5.8 12h8.2a4.5 4.5 0 0 1 0 9h-2"/>'
   };
   function ic(n, cls) { return '<svg class="i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
@@ -117,7 +120,7 @@
     var mb = sketch('Moodboard');
     var reading = { name: 'Reading', pinned: [],
       today: [tab(WIKI + 'Paper'), tab(WIKI + 'Arc_(web_browser)', 'Arc (web browser) – Wikipedia'), mb], sel: null };
-    return { spaces: [personal, work, reading], cur: 0, hidden: false, seg: 'tabs', pen: '#151515', seen: [] };
+    return { spaces: [personal, work, reading], cur: 0, hidden: false, seg: 'tabs', pen: '#151515', seen: [], agent: freshAgents() };
   }
   var S = fresh();
 
@@ -158,6 +161,7 @@
     '<div class="aw-edge"></div>' +
     '<div class="aw-main"><div class="aw-card"><div class="aw-views"></div><div class="aw-load"></div><div class="aw-hint"></div><div class="ol"></div></div>' +
       '<div class="aw-drop" aria-hidden="true"><i class="l"></i><i class="r"></i><i class="b"></i></div></div>' +
+    '<div class="aw-agent ol chk" role="complementary" aria-label="Agent"></div>' +
     '<div class="aw-scrim" data-a="cmdclose"></div>' +
     '<div class="aw-cmd ol chk" role="dialog" aria-label="Command Bar"><div class="in"><i></i><input type="text" spellcheck="false" autocomplete="off" placeholder="Search or enter address" aria-label="Search or enter address"></div><ul role="listbox"></ul>' +
       '<div class="foot"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>return</kbd>open</span><span><kbd>esc</kbd>close</span></div></div>' +
@@ -168,7 +172,7 @@
 
   var win = $('.aw', stage), scaleBox = $('.aw-scale', stage), sbc = $('.aw-sbc', win), views = $('.aw-views', win), urlT = $('.aw-url .t', win);
   var spacesEl = $('.aw-spaces', win), load = $('.aw-load', win), hint = $('.aw-hint', win), tip = $('.aw-tip', win), spot = $('.aw-spot', win), cursor = $('.aw-cursor', win);
-  var cmd = $('.aw-cmd', win), input = $('input', cmd), list = $('ul', cmd), lib = $('.aw-lib', win);
+  var agentEl = $('.aw-agent', win), cmd = $('.aw-cmd', win), input = $('input', cmd), list = $('ul', cmd), lib = $('.aw-lib', win);
 
   function fit() { var s = stage.clientWidth / W; scaleBox.style.setProperty('--s', s); stage._s = s; }
   fit();
@@ -254,11 +258,122 @@
     if (f.open !== false) h += '<div style="padding-left:16px">' + f.items.map(function (t, i) { return rowHTML(t, i + 1, sp); }).join('') + '</div>';
     return h;
   }
+  /* ------------------------------------------------------------------ agents (beta): the shipped Agents side and pane */
+  // After the app's chat header and composer (aere-browser docs/screenshots/chat-header, December 2026). The agents
+  // themselves need the app; here a small scripted helper answers, and it really does act on this window's tabs.
+  var AGENTS = [
+    { n: 'Claude Code', k: 'claude' }, { n: 'Codex', k: 'codex' }, { n: 'Antigravity', k: 'anti' },
+    { n: 'GitHub Copilot', k: 'copilot' }, { n: 'OpenCode', k: 'open' }
+  ];
+  function mark(a) {
+    var k = AGENTS[a].k;
+    if (k === 'claude') {
+      var d = ''; for (var i = 0; i < 8; i++) { var an = i * Math.PI / 4 + .2, r = i % 2 ? 6.2 : 8; d += 'M12 12L' + (12 + Math.cos(an) * r).toFixed(1) + ' ' + (12 + Math.sin(an) * r).toFixed(1); }
+      return '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" stroke="#D97757" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    }
+    if (k === 'anti') return '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 5l7 14" fill="none" stroke="#151515" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 14.4h6.8" stroke="#C92A2A" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    var letter = { codex: 'C', copilot: 'G', open: 'O' }[k];
+    return '<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#151515" stroke-width="1.8"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#151515" font-family="ui-rounded,system-ui">' + letter + '</text></svg>';
+  }
+  function freshAgents() {
+    return { open: false, cur: 'c1', n: 3, chats: [
+      { id: 'c1', a: 0, title: 'Summarise my Today tabs', when: 'now', msgs: [{ u: 'Summarise my Today tabs' }, { a: '', tabs: 1 }] },
+      { id: 'c2', a: 2, title: 'Pricing page README', when: '2h', proj: 1, msgs: [{ u: 'Write a two-line README.md about a pricing page' }, { a: 'Created README.md: a clean, responsive pricing page that shows plan tiers, key features and billing options.', tools: 2 }] },
+      { id: 'c3', a: 1, title: 'Plan a weekend in Lisbon', when: 'Tue', msgs: [{ u: 'Plan a weekend in Lisbon' }, { a: 'Saturday: Alfama in the morning, the tram up to São Jorge, then dinner in Bairro Alto. Sunday: Belém and its custard tarts, and the river walk back at sunset.' }] }
+    ] };
+  }
+  function chatById(id) { return S.agent.chats.filter(function (c) { return c.id === id; })[0]; }
   function agentsHTML() {
-    return '<div class="aw-agents"><button type="button" class="aw-row" data-a="newchat">' + ic('plus') + '<span class="t">New chat</span><span style="color:var(--ink-2);font-size:12px">⌘N</span></button>' +
-      '<div class="aw-h" style="height:30px"><span class="cap">PROJECTS</span><span class="grow"></span></div><div class="aw-h" style="height:30px"><span class="cap">CHATS</span></div>' +
-      '<p>Claude Code, Codex, Antigravity and GitHub Copilot run in a pane beside your tabs, in folders on your Mac.</p>' +
-      '<p>That needs the app, so here it stays a sketch.</p></div>';
+    var A = S.agent, h = '<div class="aw-agents">' +
+      '<button type="button" class="aw-row" data-a="newchat">' + ic('plus') + '<span class="t">New chat</span><span class="kb">⌘N</span></button>' +
+      '<div class="aw-cap"><span>PROJECTS</span><span class="grow"></span><button type="button" class="ib" data-a="newchat" aria-label="New Project" data-tip="New Project">' + ic('plus') + '</button></div>' +
+      '<div class="aw-row aw-proj"><span class="aw-fi">' + ic('folder') + '</span><span class="t">aere-site</span></div>';
+    A.chats.filter(function (c) { return c.proj; }).forEach(function (c) { h += chatRow(c, true); });
+    h += '<div class="aw-cap"><span>CHATS</span></div>';
+    A.chats.filter(function (c) { return !c.proj; }).forEach(function (c) { h += chatRow(c); });
+    return h + '</div>';
+  }
+  function chatRow(c, inProj) {
+    var on = S.agent.open && S.agent.cur === c.id;
+    return '<div role="button" tabindex="-1" class="aw-row aw-chat' + (on ? ' on ol chk' : '') + (inProj ? ' sub' : '') + '" data-chat="' + c.id + '">' + mark(c.a) +
+      '<span class="t">' + esc(c.title) + '</span><span class="when">' + (c.busy ? '<i class="spin"></i>' : esc(c.when)) + '</span></div>';
+  }
+  function tabsSummary() {
+    var sp = space(), list = flat(sp).filter(function (t) { return t.kind === 'web'; });
+    if (!list.length) return 'There are no pages open in ' + sp.name + ' yet. Ask me to open something.';
+    var names = list.slice(0, 5).map(function (t) { return '“' + t.title.replace(/ [–-] Wikipedia$/, '') + '”'; });
+    var last = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+    return 'You have ' + list.length + ' page' + (list.length > 1 ? 's' : '') + ' open in ' + sp.name + ': ' + last + (list.length > 5 ? ', and more' : '') +
+      '. ' + (list.length > 2 ? 'Want me to group them into folders?' : 'Nothing to tidy yet.');
+  }
+  function paneHTML() {
+    var A = S.agent, c = chatById(A.cur), a = c ? c.a : A.pick || 0, who = AGENTS[a].n;
+    var h = '<div class="ap-head">' + mark(a) + '<b class="ttl"><span>' + esc(c ? c.title : 'New chat') + '</span></b><span class="ring' + (c && c.busy ? ' busy' : '') + '"></span>' +
+      '<button type="button" class="ib" aria-label="History" data-tip="History">' + ic('clock') + '</button><button type="button" class="ib" aria-label="Open as a tab" data-tip="Open as a tab">' + ic('expand') + '</button>' +
+      '<button type="button" class="ib" data-a="newchat" aria-label="New chat" data-tip="New chat">' + ic('plus') + '</button><button type="button" class="ib" data-a="agentclose" aria-label="Close" data-tip="Close">' + ic('x') + '</button></div>' +
+      '<div class="ap-sub">' + ic('folder') + '<span>' + (c && c.proj ? 'aere-site' : 'this Space') + '</span><span class="dot">·</span><span class="st">' + (c && c.busy ? 'working' : 'ready') + '</span></div><div class="ap-msgs">';
+    if (!c || !c.msgs.length) h += '<div class="ap-empty"><p>Ask ' + esc(who) + ' anything.</p><p class="sm">This one is a stand-in that knows a few tricks. Try:</p>' +
+      '<button type="button" class="ap-try" data-ask="Summarise my tabs">Summarise my tabs</button><button type="button" class="ap-try" data-ask="Open paper planes">Open paper planes</button><button type="button" class="ap-try" data-ask="Group my tabs">Group my tabs</button></div>';
+    else c.msgs.forEach(function (m) {
+      if (m.u != null) h += '<div class="ap-u ol chk">' + esc(m.u) + '</div>';
+      else h += '<div class="ap-a">' + (m.tools ? '<div class="ap-tools">› Used ' + m.tools + ' tool' + (m.tools > 1 ? 's' : '') + '</div>' : '') + '<p>' + esc(m.tabs && !m.a ? tabsSummary() : m.a) + '</p></div>';
+    });
+    h += '</div><div class="ap-comp ol chk"><textarea rows="2" spellcheck="false" placeholder="Ask ' + esc(who) + '…" aria-label="Ask ' + esc(who) + '"></textarea><div class="ap-row">' +
+      '<button type="button" class="ap-add" aria-label="Add">' + ic('plus') + '</button>' +
+      '<button type="button" class="ap-chip" data-a="agentpick" data-tip="Switch agent">' + mark(a) + esc(who) + ic('down') + '</button>' +
+      '<button type="button" class="ap-chip">Default' + ic('down') + '</button><button type="button" class="ap-chip">Auto' + ic('down') + '</button><button type="button" class="ap-chip">Think: default' + ic('down') + '</button>' +
+      '<span class="grow"></span><button type="button" class="ap-send" data-a="agentsend" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="#F7F5EF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>';
+    return h;
+  }
+  function drawPane(keepInput) {
+    var ta = $('textarea', agentEl), val = keepInput && ta ? ta.value : '', foc = keepInput && ta && document.activeElement === ta;
+    agentEl.innerHTML = paneHTML();
+    var m = $('.ap-msgs', agentEl); m.scrollTop = m.scrollHeight;
+    ta = $('textarea', agentEl); ta.value = val; if (foc) ta.focus();
+  }
+  function openAgent(id) {
+    var A = S.agent;
+    if (id) A.cur = id;
+    A.open = true; S.seg = 'agents'; render(); drawPane(); emit('agent');
+  }
+  function newChat() { S.agent.cur = null; S.agent.open = true; S.seg = 'agents'; render(); drawPane(); var ta = $('textarea', agentEl); if (ta) ta.focus(); }
+  function closeAgent() { S.agent.open = false; render(); }
+  function ask(text) {
+    text = String(text || '').trim(); if (!text) return;
+    var A = S.agent, c = chatById(A.cur);
+    if (!c || c.busy) {
+      if (c && c.busy) return;
+      c = { id: 'c' + (++A.n), a: A.pick || 0, title: (text.charAt(0).toUpperCase() + text.slice(1)).slice(0, 60), when: 'now', msgs: [] };
+      A.chats.unshift(c); A.cur = c.id;
+    }
+    c.msgs.push({ u: text }); c.busy = true; c.when = 'now';
+    render(); drawPane();
+    var reply, tools = 0, act = null, q, t = text.toLowerCase();
+    if (/summar|what.*(tabs|open)|my tabs/.test(t)) { tools = 1; reply = null; }
+    else if ((q = text.match(/^\s*(?:please\s+)?(?:open|find|search(?: for)?|look up|show me)\s+(.+)/i))) {
+      var what = q[1].replace(/^(the|a|an)\s+(wikipedia\s+)?(page\s+)?(on|about|for)?\s*/i, '').replace(/[.?!]+$/, '');
+      tools = 2; reply = 'Opened “' + what + '” in a new tab, in ' + space().name + '.';
+      act = function () { var u = resolve(what); if (u && /bing\.com\/search/.test(u)) u = WIKI + 'Special:Search?search=' + encodeURIComponent(what); open(u, what); S.seg = 'agents'; render(); };
+    } else if (/group|tidy|folder|organi[sz]e/.test(t)) {
+      tools = 1; act = function () { tidy(); S.seg = 'agents'; render(); };
+      reply = 'Grouped your Today tabs into folders. Flip the sidebar to Tabs to see them.';
+    } else {
+      reply = 'On this page I can only do a few things: summarise your tabs, open something (“open paper planes”) or group your tabs. In the app, this is the real ' + AGENTS[c.a].n + ', on your own plan, working in your folders.';
+    }
+    var tok = c, delay = 900 + Math.random() * 500;
+    setTimeout(function () {
+      if (act) act();
+      var full = reply == null ? tabsSummary() : reply, msg = { a: '', tools: tools }, words = full.split(' '), i = 0;
+      tok.msgs.push(msg);
+      (function step() {
+        msg.a = words.slice(0, ++i).join(' ');
+        if (S.agent.open && S.agent.cur === tok.id) {
+          var last = $$('.ap-a p', agentEl).pop();
+          if (last && i > 1) { last.textContent = msg.a; var m = $('.ap-msgs', agentEl); m.scrollTop = m.scrollHeight; } else drawPane(true);
+        }
+        if (i < words.length) setTimeout(step, 28); else { tok.busy = false; render(); if (S.agent.open && S.agent.cur === tok.id) drawPane(true); emit('ask'); }
+      })();
+    }, delay);
   }
   var MAXSP = 4;
   function spacesHTML() {
@@ -271,14 +386,13 @@
   function layout(sp) {
     var ids = sp.split && sp.split.indexOf(sp.sel) >= 0 ? sp.split : null;
     var shown = {};
-    var g = 8, w = W - 268, h = H - 16, boxes = [];
+    var g = 8, w = (S.hidden ? W - 16 : W - 268) - (S.agent.open ? 404 : 0), h = H - 16, boxes = [];
     if (ids) {
       var n = ids.length, cw = (w - g * 3) / 2, ch = (h - g * 3) / 2;
       if (n === 2 && sp.splitDir === 'v') boxes = [[g, g, w - 2 * g, ch], [g, 2 * g + ch, w - 2 * g, ch]];
       else if (n === 2) boxes = [[g, g, cw, h - 2 * g], [2 * g + cw, g, cw, h - 2 * g]];
       else if (n === 3) boxes = [[g, g, cw, h - 2 * g], [2 * g + cw, g, cw, ch], [2 * g + cw, 2 * g + ch, cw, ch]];
       else boxes = [[g, g, cw, ch], [2 * g + cw, g, cw, ch], [g, 2 * g + ch, cw, ch], [2 * g + cw, 2 * g + ch, cw, ch]];
-      if (S.hidden) boxes = boxes.map(function (b) { var k = (W - 16) / w; return [b[0] * k, b[1], b[2] * k, b[3]]; });
     }
     views.classList.toggle('splitting', !!ids);
     (ids || [sp.sel || '__start']).forEach(function (id, i) {
@@ -296,6 +410,7 @@
     opts = opts || {};
     var sp = space(), t = selTab();
     win.classList.toggle('nosb', S.hidden);
+    win.classList.toggle('agent-on', !!S.agent.open);
     $('[data-a="side"]', win).setAttribute('aria-label', S.hidden ? 'Show sidebar (⌘S)' : 'Hide sidebar (⌘S)');
     urlT.textContent = t && t.kind === 'web' ? hostOf(t.url) : t && t.kind === 'sketch' ? t.title : 'Search or enter address';
     urlT.classList.toggle('ph', !t || t.kind !== 'web');
@@ -593,7 +708,9 @@
     var b;
     if ((b = e.target.closest('[data-close]'))) { close(b.getAttribute('data-close')); return; }
     if ((b = e.target.closest('[data-space]'))) { switchSpace(+b.getAttribute('data-space')); return; }
-    if ((b = e.target.closest('[data-seg]'))) { S.seg = b.getAttribute('data-seg'); render(); return; }
+    if ((b = e.target.closest('[data-seg]'))) { S.seg = b.getAttribute('data-seg'); if (S.seg === 'agents' && !S.agent.open) openAgent(); else render(); return; }
+    if ((b = e.target.closest('[data-chat]'))) { openAgent(b.getAttribute('data-chat')); return; }
+    if ((b = e.target.closest('[data-ask]'))) { ask(b.getAttribute('data-ask')); return; }
     var paneEl = e.target.closest('.aw-v'), paneTab = paneEl && find(paneEl.getAttribute('data-v'));
     paneTab = paneTab ? paneTab.tab : selTab();
     if ((b = e.target.closest('[data-pen]'))) { S.pen = b.getAttribute('data-pen'); flat(space()).forEach(function (x) { if (x.kind === 'sketch') drawStrokes(x); }); return; }
@@ -614,8 +731,11 @@
     else if (a === 'tidy') tidy();
     else if (a === 'folder') newFolder();
     else if (a === 'lib') showLib();
-    else if (a === 'agents') { S.seg = S.seg === 'agents' ? 'tabs' : 'agents'; render(); }
-    else if (a === 'newchat') { /* app only */ }
+    else if (a === 'agents') { if (S.agent.open) closeAgent(); else openAgent(); }
+    else if (a === 'newchat') newChat();
+    else if (a === 'agentclose') closeAgent();
+    else if (a === 'agentsend') { var ta = $('textarea', agentEl); if (ta) { var v = ta.value; ta.value = ''; ask(v); } }
+    else if (a === 'agentpick') { var c0 = chatById(S.agent.cur); if (c0 && c0.msgs.length) { S.agent.pick = (c0.a + 1) % AGENTS.length; newChat(); } else { S.agent.pick = ((S.agent.pick || 0) + 1) % AGENTS.length; drawPane(true); } }
     else if (a === 'undo') { if (paneTab && paneTab.strokes) { paneTab.strokes.pop(); drawStrokes(paneTab); } }
   });
   win.addEventListener('mouseover', function (e) {
@@ -640,6 +760,11 @@
   document.addEventListener('keydown', function (e) {
     if (!(hover || win.contains(document.activeElement))) return;
     if (auto && !/^(Shift|Meta|Control|Alt)$/.test(e.key)) stopAuto();
+    if (e.target && e.target.closest && e.target.closest('.aw-agent textarea')) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); var v = e.target.value; e.target.value = ''; ask(v); }
+      else if (e.key === 'Escape') e.target.blur();
+      return;
+    }
     if (win.classList.contains('cmd-on')) { if (e.key === 'Escape') { hideCmd(); e.preventDefault(); } return; }
     var mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
     if ((k === '/' && !mod) || (mod && (k === 'k' || k === 'l' || k === 't'))) { var t = selTab(); showCmd(k === 'l' && t && t.kind === 'web' ? t.url : '', k === 'l' ? 'here' : 'new'); e.preventDefault(); }
@@ -651,6 +776,11 @@
   });
 
   render();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-try-agents]'); if (!b) return;
+    e.preventDefault(); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { if (S.hidden) toggleSidebar(false); openAgent(); }, reduce ? 0 : 500);
+  });
 
   /* ------------------------------------------------------------------ "Show me": a cursor does it for you */
   var auto = false, token = 0;
@@ -705,6 +835,16 @@
         .then(function () { guard(t); return moveTo({ x: 4, y: 380 }, 700); }).then(function () { guard(t); win.classList.add('peek'); return wait(1500); })
         .then(function () { guard(t); return moveTo(at('[data-a="side"]'), 400); }).then(press).then(function () { guard(t); toggleSidebar(false); return wait(500); });
     },
+    agents: function (t) {
+      if (S.hidden) toggleSidebar(false);
+      return moveTo(at('[data-seg="agents"]')).then(press).then(function () { guard(t); openAgent(); return wait(700); })
+        .then(function () { guard(t); return moveTo(at('.ap-head [data-a="newchat"]'), 500); }).then(press).then(function () { guard(t); newChat(); return moveTo(at('.ap-comp textarea', .3, .5), 500); })
+        .then(function () {
+          guard(t); var ta = $('textarea', agentEl), w = 'Open paper planes', i = 0;
+          return new Promise(function (res) { (function k() { if (t !== token || i > w.length) return res(); ta.value = w.slice(0, i++); setTimeout(k, 70); })(); });
+        }).then(function () { guard(t); return moveTo(at('.ap-send'), 400); }).then(press)
+        .then(function () { guard(t); var ta = $('textarea', agentEl), v = ta.value; ta.value = ''; ask(v); return wait(2600); });
+    },
     sketch: function (t) {
       if (S.hidden) toggleSidebar(false);
       return moveTo(at('[data-a="sketch"]')).then(function () { guard(t); return press(); }).then(function () { guard(t); newSketch(); return wait(500); })
@@ -736,6 +876,7 @@
     { id: 'spaces', ev: 'space', title: 'Switch Spaces', how: 'Click a circle at the bottom of the sidebar, or swipe sideways on the sidebar.', why: 'Each Space keeps its own tabs, and slides in without reloading them.', spot: '.aw-spaces' },
     { id: 'split', ev: 'split', title: 'Split View', how: 'Drag a tab from the sidebar onto the page. Drag another one in for a grid.', why: 'Up to four live pages, side by side, in one window.', spot: '.aw-main' },
     { id: 'sidebar', ev: 'sidebar', title: 'Hide the sidebar', how: 'Press ⌘S, or click the sidebar button at the top. Touch the left edge and it floats back.', why: 'The page gets the whole window.', spot: '[data-a="side"]' },
+    { id: 'agents', ev: 'ask', title: 'Agents (beta)', how: 'Flip the sidebar to Agents, then ask: “summarise my tabs” or “open paper planes”.', why: 'Claude Code, Codex and more, in a pane beside your tabs. They can use the browser when you let them.', spot: '.aw-seg' },
     { id: 'sketch', ev: 'draw', title: 'Sketchbooks', how: 'Click the easel next to Today, then draw on the page.', why: 'A canvas for notes and ideas that sits with your tabs.', spot: '[data-a="sketch"]' }
   ];
   var tour = $('[data-tour]');

@@ -13,7 +13,7 @@
 /* A checker-shadowed card: the shadow (::before) and the card's own paper (::after, which also draws the outline) sit
    under the content, so the element itself stays transparent. */
 .chk { isolation: isolate; background: transparent !important; }
-.chk:not(.aw-row):not(.aw-ghost):not(.aw-cmd):not(.aw-lib):not(.aw-url):not(.aw-seg):not(.aw-hint) { position: relative; }
+.chk:not(.aw-row):not(.aw-ghost):not(.aw-cmd):not(.aw-lib):not(.aw-url):not(.aw-seg):not(.aw-hint):not(.aw-agent) { position: relative; }
 .chk::before { content: ""; position: absolute; inset: 3px -3px -3px 3px; border-radius: inherit; z-index: -2; background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 2px 2px; }
 .chk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: var(--chk-bg, var(--card)); pointer-events: none; }
 .chk.ol::after { border: 1.75px solid var(--ink); filter: url(#awob); }
@@ -68,11 +68,61 @@
 .aw-fi.n { border: 1.3px solid var(--ink); font: 700 9.5px ui-rounded, system-ui; }
 .aw-fi.sk svg { width: 18px; height: 18px; }
 .aw-folder .aw-fi svg { width: 18px; height: 18px; }
-.aw-agents { padding: 8px 13px 0 21px; }
-.aw-agents p { margin: 10px 4px; color: var(--ink-2); font-size: 13px; line-height: 1.45; }
-.aw-agents .cap { font: 800 11.5px ui-rounded, system-ui; letter-spacing: .12em; color: var(--ink-2); padding-left: 6px; }
-.aw-agents .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; background: var(--card); margin: 0 6px 6px 0; font-weight: 600; font-size: 12.5px; }
-.aw-agents .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+.aw-agents { padding: 4px 13px 0 21px; }
+.aw-agents .kb { color: var(--ink-2); font-size: 12px; }
+.aw-cap { display: flex; align-items: center; height: 30px; margin: 10px 0 2px; padding-left: 10px; font: 800 10.5px ui-rounded, system-ui; letter-spacing: .1em; color: var(--ink-2); }
+.aw-cap .grow { flex: 1; }
+.aw-cap .ib { width: 24px; height: 24px; }
+.aw-cap .ib svg { width: 18px; height: 18px; }
+.aw-proj { cursor: default; }
+.aw-proj:hover { background: none; }
+.aw-chat .mk { width: 17px; height: 17px; flex: none; }
+.aw-chat.sub { padding-left: 26px; }
+.aw-chat .when { color: var(--ink-2); font-size: 11.5px; flex: none; min-width: 22px; text-align: right; }
+.aw-chat .spin, .ap-head .ring.busy { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--faint); border-top-color: var(--red); animation: apspin .8s linear infinite; }
+@keyframes apspin { to { transform: rotate(360deg); } }
+
+/* the agent pane, beside the page */
+.aw .aw-agent { position: absolute; top: 8px; right: 8px; bottom: 8px; width: 396px; border-radius: 14px; z-index: 4; display: flex; flex-direction: column; padding: 14px 14px 12px 18px;
+  --chk-bg: var(--card); transform: translateX(420px); opacity: 0; pointer-events: none; transition: transform .38s cubic-bezier(.3, 0, .2, 1), opacity .25s; }
+.aw.agent-on .aw-agent { transform: none; opacity: 1; pointer-events: auto; }
+.aw.agent-on .aw-main { right: 412px; }
+.ap-head { display: flex; align-items: center; gap: 6px; height: 32px; }
+.ap-head .mk { width: 22px; height: 22px; flex: none; margin-right: 4px; }
+.ap-head .ttl { flex: 1; min-width: 0; font: italic 700 18px Georgia, "Iowan Old Style", serif; position: relative; }
+.ap-head .ttl span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 3px; }
+.ap-head .ttl::after { content: ""; position: absolute; left: -3px; right: 6px; bottom: -4px; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2C14 2.6 30 2.2 59 1.6' stroke='%23C92A2A' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.ap-head .ring { width: 18px; height: 18px; border-radius: 50%; border: 1.6px solid var(--ink); box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--faint); flex: none; margin: 0 2px 0 4px; }
+.ap-head .ring.busy { width: 16px; height: 16px; box-shadow: none; }
+.ap-head .ib { width: 28px; height: 28px; }
+.ap-sub { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; color: var(--ink-2); font-size: 12.5px; }
+.ap-sub svg.i { width: 16px; height: 16px; }
+.ap-sub .dot { margin: 0 2px; }
+.ap-msgs { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; padding: 8px 6px 12px 0; display: flex; flex-direction: column; gap: 14px; user-select: text; -webkit-user-select: text; }
+.ap-msgs::-webkit-scrollbar { display: none; }
+.ap-u { align-self: flex-end; max-width: 86%; padding: 10px 16px; border-radius: 14px; font-size: 14px; line-height: 1.38; }
+.ap-a { font-size: 14px; line-height: 1.55; }
+.ap-a p { margin: 0; }
+.ap-tools { color: var(--ink-2); font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+.ap-empty { margin: auto 0; text-align: center; color: var(--ink-2); }
+.ap-empty p { margin: 0 0 6px; font-size: 14px; }
+.ap-empty p:first-child { font: italic 700 22px Georgia, serif; color: var(--ink); margin-bottom: 10px; }
+.ap-empty .sm { font-size: 12.5px; margin-bottom: 12px; }
+.ap-try { display: block; margin: 0 auto 8px; padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--ink) !important; font-weight: 600; font-size: 13px; background: var(--card) !important; }
+.ap-try:hover { color: var(--red); }
+.ap-comp { position: relative; border-radius: 14px; padding: 10px 10px 10px 12px; flex: none; }
+.ap-comp textarea { display: block; width: 100%; border: 0; outline: 0; resize: none; background: none; font: inherit; font-size: 14px; color: var(--ink); caret-color: var(--red); padding: 2px 2px 8px; user-select: text; -webkit-user-select: text; }
+.ap-comp textarea::placeholder { color: var(--faint); }
+.ap-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ap-add { width: 28px; height: 28px; border-radius: 50% !important; border: 1.6px solid var(--ink) !important; display: grid; place-items: center; }
+.ap-add svg.i { width: 18px; height: 18px; }
+.ap-chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 9px; border-radius: 99px !important; border: 1.3px solid var(--faint) !important; font-weight: 700; font-size: 12.5px; }
+.ap-chip:hover { border-color: var(--ink) !important; }
+.ap-chip .mk { width: 15px; height: 15px; margin-right: 2px; }
+.ap-chip svg.i { width: 14px; height: 14px; }
+.ap-row .grow { flex: 1; }
+.ap-send { width: 30px; height: 30px; border-radius: 50% !important; background: var(--ink) !important; display: grid; place-items: center; }
+.ap-send svg { width: 18px; height: 18px; }
 .aw-foot { position: absolute; left: 14px; right: 12px; bottom: 12px; height: 34px; display: flex; align-items: center; }
 .aw-foot .grow { flex: 1; }
 .aw-nib { width: 34px; height: 28px; display: grid; place-items: center; border-radius: 8px; }
@@ -101,7 +151,7 @@
 @media (pointer: coarse) { .aw-edge { width: 70px; } }
 
 /* the page card */
-.aw-main { position: absolute; left: 260px; top: 8px; right: 8px; bottom: 8px; transition: left .38s cubic-bezier(.3, 0, .2, 1); z-index: 3; }
+.aw-main { position: absolute; left: 260px; top: 8px; right: 8px; bottom: 8px; transition: left .38s cubic-bezier(.3, 0, .2, 1), right .38s cubic-bezier(.3, 0, .2, 1); z-index: 3; }
 .aw.nosb .aw-main { left: 8px; }
 .aw-card { position: absolute; inset: 0; border-radius: 14px; background: #fff; }
 .aw-card > .ol { position: absolute; inset: 0; border-radius: 14px; z-index: 5; pointer-events: none; }

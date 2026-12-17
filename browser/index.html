@@ -14,7 +14,8 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css?v=20261217b">
   <link rel="stylesheet" href="../aere.css?v=20261217b">
-  <link rel="stylesheet" href="demo.css?v=20261217b">
+  <link rel="stylesheet" href="demo.css?v=20261217c">
+  <link rel="stylesheet" href="scenes.css?v=20261217c">
   <script>
     (function (d) {
       var h = d.documentElement; h.classList.add('js');
@@ -26,8 +27,9 @@
       setTimeout(function () { if (!window.__aere) h.classList.remove('js', 'intro-pending'); }, 2500);
     })(document);
   </script>
-  <script src="../aere.js?v=20261217b" defer></script>
-  <script src="demo.js?v=20261217b" defer></script>
+  <script src="scenes.js?v=20261217c" defer></script>
+  <script src="../aere.js?v=20261217c" defer></script>
+  <script src="demo.js?v=20261217c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +42,8 @@
       <ul>
         <li><a href="#try">Try it</a></li>
         <li><a href="#fast">Speed</a></li>
+        <li><a href="#agents">Agents</a></li>
         <li><a href="#inside">Features</a></li>
-        <li><a href="#faq">From Arc</a></li>
         <li><a href="https://github.com/sskarz/aere-browser">GitHub</a></li>
       </ul>
     </nav>
@@ -72,21 +74,22 @@
     </div>
   </section>
 
-  <!-- 2. SPEED -->
-  <section class="sec2" id="fast" aria-labelledby="fast-t">
-    <div class="wrap scene">
-      <div class="why">
-        <div>
-          <p class="eyebrow">Why it exists</p>
-          <h2 class="h wr" id="fast-t">Arc&rsquo;s ideas.<br>Without the weight.</h2>
-        </div>
-        <div class="note sheet fade" style="--d:.2s">
-          <p>Arc showed how good a browser could feel: Spaces, a sidebar, one bar for everything. It also ran on Chromium, which is heavy on a Mac, and its makers have since moved on.</p>
-          <p>Aere Browser keeps those ideas and builds them on WebKit, the engine macOS already runs. It is made for the Mac only, and measured against the browsers you use now.</p>
-        </div>
+  <!-- 2. WHY -->
+  <section class="why2" id="why" aria-labelledby="why-t">
+    <div class="wrap split">
+      <div class="copy scene">
+        <h2 class="h wr" id="why-t">All of Arc&rsquo;s ideas. None of the weight.</h2>
+        <p class="lede fade" style="--d:.2s">Spaces, a sidebar and one bar for everything, rebuilt on the engine your Mac already runs.</p>
       </div>
+      <figure class="art-wrap scene">
+        <svg class="art bart" viewBox="130 10 290 300" data-bart="why" aria-hidden="true"></svg>
+        <figcaption class="sr-only">A browser sidebar tied to a heavy weight labelled Chromium. A red pen cuts the string, the weight drops away and the sidebar floats up: WebKit, already on your Mac.</figcaption>
+      </figure>
     </div>
+  </section>
 
+  <!-- 3. SPEED -->
+  <section class="sec2" id="fast" aria-label="Speed">
     <div class="perf" aria-label="Aere Browser compared with Safari, Chrome and Zen">
       <div class="perf-pin">
         <div class="wrap">
@@ -126,66 +129,70 @@
   </section>
 
 
-  <!-- 3. IDENTITY + EVERYTHING ELSE -->
-  <section class="sec2 scene" id="inside" aria-labelledby="inside-t">
-    <div class="wrap">
-      <div class="ident">
-        <div>
-          <p class="eyebrow">The look</p>
-          <h2 class="h wr" id="inside-t">Paper, ink,<br>one red pen.</h2>
-          <p class="lede2 fade" style="--d:.2s">Dot-grid paper, ink outlines and a single red accent, in light and dark. The page stays the brightest thing in the window.</p>
-        </div>
-        <figure class="real sheet fade" style="--d:.15s">
-          <img src="../assets/browser/agents-dark.jpg" width="1600" height="1032" loading="lazy" alt="Aere Browser in dark mode with an agent chat open beside the sidebar">
-          <figcaption class="hand">dark mode, with an agent open. a screenshot from the app.</figcaption>
-        </figure>
+  <!-- 4. AGENTS -->
+  <section class="agents2" id="agents" aria-labelledby="agents-t">
+    <div class="wrap split flip">
+      <div class="copy scene">
+        <h2 class="h wr" id="agents-t">Your agents, beside your tabs.<span class="beta">beta</span></h2>
+        <p class="lede fade" style="--d:.2s">On your own plan. They can use the browser when you let them.</p>
+        <ul class="who fade" style="--d:.35s" aria-label="Agents that work in Aere"><li>Claude Code</li><li>Codex</li><li>Antigravity</li><li>GitHub Copilot</li><li>OpenCode</li></ul>
+        <p class="fade" style="--d:.5s"><a href="#try" data-try-agents>Try it in the window above</a></p>
       </div>
-      <ul class="also">
-        <li class="sheet fade"><h3>Profiles</h3><p>Separate profiles share nothing: cookies, history, extensions, passwords.</p></li>
-        <li class="sheet fade" style="--d:.05s"><h3>Agents</h3><p>Claude Code, Codex and others in a pane beside your tabs.</p></li>
-        <li class="sheet fade" style="--d:.05s"><h3>Paper Plane</h3><p>Links from other apps land in a small floating window. Send them to any Space.</p></li>
-        <li class="sheet fade" style="--d:.1s"><h3>Content blocking</h3><p>Built in, with EasyList and per-site switches. See what it stopped.</p></li>
-        <li class="sheet fade" style="--d:.15s"><h3>Web Extensions</h3><p>From the Chrome Web Store, Firefox Add-ons or a file, per profile.</p></li>
-        <li class="sheet fade"><h3>On-device AI, off by default</h3><p>Group Tabs, Summarise and Ask the page, on Apple&rsquo;s own model. Nothing leaves your Mac.</p></li>
-        <li class="sheet fade" style="--d:.05s"><h3>Import from Arc</h3><p>Bookmarks, history and Spaces from Arc, Zen, Safari, Chrome and more.</p></li>
-        <li class="sheet fade" style="--d:.1s"><h3>Media</h3><p>A floating miniplayer, Picture in Picture that pops out on its own, media keys.</p></li>
+      <figure class="art-wrap scene">
+        <svg class="art bart" viewBox="0 0 520 310" data-bart="agents" aria-hidden="true"></svg>
+        <figcaption class="sr-only">The sidebar flips from Tabs to Agents. A chat opens in a pane beside the page, the agent replies, and circles what it read on the page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. THE LITTLE THINGS -->
+  <section class="extras scene" id="inside" aria-labelledby="inside-t">
+    <div class="wrap">
+      <h2 class="h wr" id="inside-t">And the little things.</h2>
+      <ul class="vigs b8">
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="spaces" aria-hidden="true"></svg><h3>Spaces that slide.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="split" aria-hidden="true"></svg><h3>Drag a tab to split.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="tidy" aria-hidden="true"></svg><h3>Tabs that tidy up.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="plane" aria-hidden="true"></svg><h3>Links land softly.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="ads" aria-hidden="true"></svg><h3>Ads, crossed out.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="pip" aria-hidden="true"></svg><h3>Video pops out.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="profiles" aria-hidden="true"></svg><h3>Profiles that share nothing.</h3></li>
+        <li class="scene"><svg class="bart" viewBox="0 0 220 130" data-bart="arc" aria-hidden="true"></svg><h3>Bring your Arc Spaces.</h3></li>
       </ul>
     </div>
   </section>
 
-  <!-- 4. OPEN SOURCE -->
-  <section class="sec2 scene" id="open" aria-labelledby="open-t">
-    <div class="wrap oss">
-      <div>
-        <p class="eyebrow">Open source</p>
-        <h2 class="h wr" id="open-t">Every line is yours to read.</h2>
-        <ul class="nos2 fade" style="--d:.2s" aria-label="Aere Browser is">
-          <li><b>Free</b></li><li><b>GPLv3</b></li><li><b>No accounts</b></li><li><b>No analytics</b></li>
+  <!-- 6. OPEN SOURCE -->
+  <section class="private" id="open" aria-labelledby="open-t">
+    <div class="wrap split">
+      <div class="copy scene">
+        <h2 class="h wr" id="open-t">Free, and open source.</h2>
+        <ul class="nos" aria-label="What Aere Browser doesn't have">
+          <li style="--k:0"><span class="sr-only">No </span><span class="struck">accounts<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="ink red draw" pathLength="1" d="M2 12 C30 8 62 14 98 9"/></svg></span></li>
+          <li style="--k:1"><span class="sr-only">No </span><span class="struck">analytics<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="ink red draw" pathLength="1" d="M2 9 C34 13 66 8 98 12"/></svg></span></li>
+          <li style="--k:2"><span class="sr-only">No </span><span class="struck">ads<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="ink red draw" pathLength="1" d="M2 11 C28 14 70 7 98 10"/></svg></span></li>
+          <li style="--k:3"><span class="sr-only">No </span><span class="struck">subscription<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="ink red draw" pathLength="1" d="M2 10 C36 7 64 13 98 11"/></svg></span></li>
         </ul>
-        <p class="lede2 fade" style="--d:.3s">Written in Swift on system WebKit. Read it, build it, fix it, or tell me what&rsquo;s broken. It&rsquo;s a beta, and I use it every day.</p>
-        <p class="fade" style="--d:.4s"><a class="btn ghost" href="https://github.com/sskarz/aere-browser">View on GitHub</a></p>
+        <p class="fade" style="--d:1.2s"><a class="btn ghost" href="https://github.com/sskarz/aere-browser">Read the code</a></p>
       </div>
-      <div class="term fade" style="--d:.2s" data-type aria-label="Build from source">
-        <div data-line><span class="cm"># build it yourself</span></div>
+      <div class="term scene fade" style="--d:.2s" data-type aria-label="Build from source">
+        <div data-line><span class="cm"># GPLv3, Swift, system WebKit</span></div>
         <div data-line><span class="pr">$</span> git clone https://github.com/sskarz/aere-browser</div>
         <div data-line><span class="pr">$</span> cd aere-browser</div>
         <div data-line><span class="pr">$</span> xcodebuild -scheme "Aere Browser" build</div>
-        <div data-line><span class="cm"># macOS 26+, Xcode 27</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 5. FAQ -->
+  <!-- 7. FAQ -->
   <section class="sec2 scene" id="faq" aria-labelledby="faq-t">
     <div class="wrap">
-      <h2 class="h wr" id="faq-t">Questions, answered plainly.</h2>
+      <h2 class="h wr" id="faq-t">Quick answers.</h2>
       <div class="faq">
-        <details class="sheet fade"><summary>Is it free?</summary><p>Yes. It is free software under the GPLv3, with no accounts and no ads.</p></details>
-        <details class="sheet fade"><summary>Can I bring my Arc Spaces?</summary><p>Yes. Import bookmarks, history and Spaces from Arc, Zen, Safari, Chrome, Brave, Edge and Firefox. Passwords and cookies are never imported.</p></details>
-        <details class="sheet fade"><summary>Why WebKit, not Chromium?</summary><p>It is the engine already on your Mac, tuned by Apple for memory and battery. That is most of why Aere is light.</p></details>
-        <details class="sheet fade"><summary>Does it have AI?</summary><p>Only if you turn it on. Group Tabs, Summarise Page and Ask the page run on Apple&rsquo;s on-device model. Nothing leaves your Mac.</p></details>
-        <details class="sheet fade"><summary>Do the extensions work?</summary><p>WebKit extensions do, per profile, installed from the Chrome Web Store, Firefox Add-ons or a file.</p></details>
-        <details class="sheet fade"><summary>Is it finished?</summary><p>It is a beta, used daily by its maker. Expect rough edges and quick fixes.</p></details>
+        <details class="sheet fade"><summary>Can I bring my Arc Spaces?</summary><p>Yes, with bookmarks and history. Zen, Safari, Chrome, Brave, Edge and Firefox too.</p></details>
+        <details class="sheet fade"><summary>Why WebKit?</summary><p>It&rsquo;s the engine macOS already runs, tuned for memory and battery.</p></details>
+        <details class="sheet fade"><summary>Does it do AI?</summary><p>Only if you turn it on. Tab grouping and Ask the page run on Apple&rsquo;s on-device model. Agents use your own plan.</p></details>
+        <details class="sheet fade"><summary>Is it finished?</summary><p>It&rsquo;s a beta, used every day by the person who makes it.</p></details>
       </div>
     </div>
   </section>
@@ -195,10 +202,10 @@
     <div class="wrap">
       <div class="stamp2">
         <h2 id="get-t">Try it for a day.</h2>
-        <p>Free for macOS 26 and later. Import from Arc in a minute, and keep what you like.</p>
+        <p>Free, for macOS 26 and later.</p>
         <p class="cta"><a class="btn" href="https://github.com/sskarz/aere-browser/releases/latest" data-dmg>Download for Mac<span class="ver"></span></a><a class="btn ghost" href="https://github.com/sskarz/aere-browser">GitHub</a></p>
       </div>
-      <p class="small fade" style="--d:.5s">Beta: expect rough edges, and please <a href="https://github.com/sskarz/aere-browser/issues">report them</a>. Also from Aere: <a href="../keyboard/">a private dictation keyboard for iPhone</a>.</p>
+      <p class="small fade" style="--d:.5s">Found a bug? <a href="https://github.com/sskarz/aere-browser/issues">Tell me</a>. Also from Aere: <a href="../keyboard/">a keyboard for iPhone</a>.</p>
     </div>
   </section>
 
