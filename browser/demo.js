@@ -52,7 +52,8 @@
   function resolve(input) {
     var s = input.trim();
     if (!s) return null;
-    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) return parseURL(s) ? s : bing(s);
+    if (/^https?:\/\//i.test(s)) return parseURL(s) ? s : bing(s);
+    if (/^[a-z][a-z0-9+.-]*:/i.test(s) && !/^[^\s/]+\.[a-z]{2,}(:\d+)/i.test(s)) return bing(s);
     if (!/\s/.test(s) && /^[^\s/]+\.[a-z]{2,}(:\d+)?(\/.*)?$/i.test(s)) return 'https://' + s;
     return bing(s);
   }
@@ -88,7 +89,7 @@
     return h;
   }
   function favFor(u) {
-    var p = parseURL(u); if (!p) return '';
+    var p = parseURL(u); if (!p || !/^https?:$/.test(p.protocol)) return '';
     var h = p.hostname;
     if (/wikipedia\.org$/.test(h)) return 'https://en.wikipedia.org/static/favicon/wikipedia.ico';
     if (/youtube/.test(h)) return 'https://www.youtube.com/favicon.ico';
@@ -234,8 +235,8 @@
   function rowHTML(t, k, sp) {
     var split = sp.split && sp.split.indexOf(t.id) >= 0;
     var on = sp.sel === t.id || (split && sp.split.indexOf(sp.sel) >= 0);
-    return '<div role="button" tabindex="-1" class="aw-row' + (on ? ' on ol chk' : '') + (split ? ' split-mark' : '') + (S.fresh === t.id ? ' in' : '') + '" data-tab="' + t.id + '" style="--k:' + k + '">' +
-      fav(t, k) + '<span class="t">' + esc(t.title) + '</span><button type="button" class="x" data-close="' + t.id + '" aria-label="Close tab">' + ic('x') + '</button></div>';
+    return '<div role="button" tabindex="-1" class="aw-row' + (on ? ' on ol chk' : '') + '' + (S.fresh === t.id ? ' in' : '') + '" data-tab="' + t.id + '" style="--k:' + k + '">' +
+      (split ? '<i class="sm"></i>' : '') + fav(t, k) + '<span class="t">' + esc(t.title) + '</span><button type="button" class="x" data-close="' + t.id + '" aria-label="Close tab">' + ic('x') + '</button></div>';
   }
   function listHTML(sp) {
     var k = 0, h = '';
@@ -258,6 +259,7 @@
       '<p>Claude Code, Codex, Antigravity and GitHub Copilot run in a pane beside your tabs, in folders on your Mac.</p>' +
       '<p>That needs the app, so here it stays a sketch.</p></div>';
   }
+  var MAXSP = 4;
   function spacesHTML() {
     return S.spaces.map(function (sp, i) {
       return '<button type="button" class="aw-sp' + (i === S.cur ? ' on' : '') + (sp.fresh ? ' in' : '') + '" data-space="' + i + '" aria-label="' + esc(sp.name) + ' Space" data-tip="' + esc(sp.name) + '"><i></i>' + (sp.badge ? '<b>' + sp.badge + '</b>' : '') + '</button>';
@@ -301,37 +303,45 @@
     var seg = $('.aw-seg', win); seg.classList.toggle('agents', S.seg === 'agents');
     $$('[data-seg]', seg).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-seg') === S.seg ? 'true' : 'false'); });
     if (!opts.keepList) {
-      var old = $('.aw-list', sbc), nl = document.createElement('div'); nl.className = 'aw-list';
+      // Only one list is current. Any list still sliding out from an earlier switch goes now, so quick clicks
+      // never leave two lists stacked.
+      $$('.aw-list', sbc).forEach(function (l) { if (l !== listEl) { clearTimeout(l._t); l.remove(); } });
+      var old = listEl, nl = document.createElement('div'); nl.className = 'aw-list';
       nl.innerHTML = S.seg === 'agents' ? agentsHTML() : listHTML(sp);
-      if (old && opts.dir) { old.classList.add(opts.dir < 0 ? 'sl-outr' : 'sl-outl'); nl.classList.add(opts.dir < 0 ? 'sl-inl' : 'sl-inr'); setTimeout(function () { old.remove(); nl.classList.remove('sl-inl', 'sl-inr'); }, 440); sbc.appendChild(nl); }
-      else { if (old) { nl.scrollTop = old.scrollTop; old.remove(); } sbc.appendChild(nl); }
+      if (old && opts.dir) {
+        old.classList.remove('sl-inl', 'sl-inr'); old.classList.add(opts.dir < 0 ? 'sl-outr' : 'sl-outl'); nl.classList.add(opts.dir < 0 ? 'sl-inl' : 'sl-inr');
+        old._t = setTimeout(function () { old.remove(); }, 440);
+        nl._t = setTimeout(function () { nl.classList.remove('sl-inl', 'sl-inr'); }, 440);
+      } else if (old) { nl.scrollTop = old.scrollTop; clearTimeout(old._t); old.remove(); }
+      sbc.appendChild(nl); listEl = nl;
       $$('img', nl).forEach(function (im) { im.addEventListener('error', function () { var s = im.parentNode; s.className = 'aw-fi n'; s.textContent = im.getAttribute('data-k'); }); });
     }
     spacesEl.innerHTML = spacesHTML();
+    $('[data-a="newspace"]', win).setAttribute('aria-disabled', S.spaces.length >= MAXSP ? 'true' : 'false');
     S.fresh = null; S.spaces.forEach(function (x) { x.fresh = false; });
-    var shown = layout(sp);
+    var shown = layout(sp); shownNow = shown;
+    setTimeout(function () { emit('render'); }, opts.dir ? 460 : 30);
     Object.keys(V).forEach(function (id) {
-      if (shown[id]) return;
       var el = V[id];
-      if (opts.dir && el.classList.contains('show') && !opts.leaving) return;
-      el.classList.remove('show');
+      clearTimeout(el._t); el.classList.remove('sl-inl', 'sl-inr', 'sl-outl', 'sl-outr');
+      if (shown[id]) {
+        if (opts.dir) { el.classList.add(opts.dir < 0 ? 'sl-inl' : 'sl-inr'); el._t = setTimeout(function () { el.classList.remove('sl-inl', 'sl-inr'); }, 440); }
+        return;
+      }
+      if (opts.dir && el.classList.contains('show')) {
+        el.classList.add(opts.dir < 0 ? 'sl-outr' : 'sl-outl');
+        el._t = setTimeout(function () { el.classList.remove('sl-outl', 'sl-outr'); if (!shownNow[id]) el.classList.remove('show'); }, 430);
+      } else el.classList.remove('show');
     });
-    if (opts.dir) {
-      Object.keys(V).forEach(function (id) {
-        var el = V[id];
-        if (shown[id]) { el.classList.add(opts.dir < 0 ? 'sl-inl' : 'sl-inr'); setTimeout(function () { el.classList.remove('sl-inl', 'sl-inr'); }, 440); }
-        else if (el.classList.contains('show')) { el.classList.add(opts.dir < 0 ? 'sl-outr' : 'sl-outl'); setTimeout(function () { el.classList.remove('show', 'sl-outl', 'sl-outr'); }, 430); }
-      });
-    }
   }
+  var listEl = null, shownNow = {};
 
   /* ------------------------------------------------------------------ actions */
   function select(id) {
     var f = find(id); if (!f) return;
-    if (f.space !== S.cur) switchSpace(f.space);
-    var sp = space();
-    if (sp.split && sp.split.indexOf(id) < 0) sp.split = null;
-    sp.sel = id; S.seg = 'tabs'; render();
+    var sp = S.spaces[f.space];
+    sp.sel = id; S.seg = 'tabs';
+    if (f.space !== S.cur) switchSpace(f.space); else render();
     var t = f.tab; if (t.kind === 'web' && V[t.id] && V[t.id]._url === t.url) hideLoad();
     emit('select');
   }
@@ -344,11 +354,11 @@
   }
   function close(id) {
     var f = find(id); if (!f) return;
-    var sp = S.spaces[f.space];
+    var sp = S.spaces[f.space], at0 = flat(sp).indexOf(f.tab);
     f.list.splice(f.idx, 1);
     if (f.folder && !f.folder.items.length) { var fl = find(f.folder.id); if (fl) fl.list.splice(fl.idx, 1); }
     if (sp.split) { sp.split = sp.split.filter(function (x) { return x !== id; }); if (sp.split.length < 2) sp.split = null; }
-    if (sp.sel === id) { var rest = flat(sp); sp.sel = rest.length ? rest[Math.min(f.idx, rest.length - 1)].id : null; if (!sp.today.length && !sp.pinned.length) sp.sel = null; }
+    if (sp.sel === id) { var rest = flat(sp); sp.sel = rest.length ? rest[Math.min(at0, rest.length - 1)].id : null; if (!sp.today.length && !sp.pinned.length) sp.sel = null; }
     if (V[id]) { V[id].remove(); delete V[id]; }
     render(); emit('close');
   }
@@ -377,7 +387,7 @@
     emit(S.hidden ? 'sidebar' : 'sidebar-back');
   }
   function newSpace() {
-    if (S.spaces.length >= 6) return;
+    if (S.spaces.length >= MAXSP) return;
     var names = ['Studio', 'Travel', 'Kitchen'];
     S.spaces.push({ name: names[S.spaces.length - 3] || 'Space ' + (S.spaces.length + 1), pinned: [], today: [], sel: null, fresh: true });
     switchSpace(S.spaces.length - 1);
@@ -552,7 +562,11 @@
     }
   });
   function endDrag(e, cancel) {
-    if (drawing) { win.classList.remove('drawing'); if (drawing.st.d.indexOf('L') > 0) emit('draw'); drawing = null; return; }
+    if (drawing) {
+      win.classList.remove('drawing');
+      if (drawing.st.d.indexOf('L') > 0) emit('draw'); else { drawing.t.strokes.pop(); drawStrokes(drawing.t); }
+      drawing = null; return;
+    }
     if (!drag) return;
     var d = drag; drag = null; win.classList.remove('dragging');
     if (ghost) { ghost.remove(); ghost = null; }
@@ -564,14 +578,20 @@
   win.addEventListener('pointerup', function (e) { endDrag(e); });
   win.addEventListener('pointercancel', function (e) { endDrag(e, true); });
   win.addEventListener('mouseleave', function () { if (S.hidden) win.classList.remove('peek'); });
+  var edge = $('.aw-edge', win), sbEl = $('.aw-sb', win);
+  edge.addEventListener('mouseenter', function () { if (S.hidden) win.classList.add('peek'); });
+  edge.addEventListener('mouseleave', function (e) { if (S.hidden && !(e.relatedTarget && sbEl.contains(e.relatedTarget))) win.classList.remove('peek'); });
+  $('.aw-sb', win).addEventListener('mouseleave', function () { if (S.hidden && !win.classList.contains('lib-on') && !win.classList.contains('cmd-on')) win.classList.remove('peek'); });
 
   win.addEventListener('click', function (e) {
     var b;
     if ((b = e.target.closest('[data-close]'))) { close(b.getAttribute('data-close')); return; }
     if ((b = e.target.closest('[data-space]'))) { switchSpace(+b.getAttribute('data-space')); return; }
     if ((b = e.target.closest('[data-seg]'))) { S.seg = b.getAttribute('data-seg'); render(); return; }
-    if ((b = e.target.closest('[data-pen]'))) { S.pen = b.getAttribute('data-pen'); var t0 = selTab(); if (t0) drawStrokes(t0); return; }
-    if ((b = e.target.closest('[data-search]'))) { var t1 = selTab(); if (t1) navigate(t1, bing(b.getAttribute('data-search'))); return; }
+    var paneEl = e.target.closest('.aw-v'), paneTab = paneEl && find(paneEl.getAttribute('data-v'));
+    paneTab = paneTab ? paneTab.tab : selTab();
+    if ((b = e.target.closest('[data-pen]'))) { S.pen = b.getAttribute('data-pen'); flat(space()).forEach(function (x) { if (x.kind === 'sketch') drawStrokes(x); }); return; }
+    if ((b = e.target.closest('[data-search]'))) { if (paneTab) navigate(paneTab, bing(b.getAttribute('data-search'))); return; }
     if ((b = e.target.closest('[data-folder]'))) { var f = find(b.getAttribute('data-folder')); if (f) { f.tab.open = f.tab.open === false; render(); } return; }
     if ((b = e.target.closest('.aw-lib [data-tab]'))) { win.classList.remove('lib-on'); select(b.getAttribute('data-tab')); return; }
     if (!(b = e.target.closest('[data-a]'))) { if (!e.target.closest('.aw-lib')) win.classList.remove('lib-on'); return; }
@@ -590,7 +610,7 @@
     else if (a === 'lib') showLib();
     else if (a === 'agents') { S.seg = S.seg === 'agents' ? 'tabs' : 'agents'; render(); }
     else if (a === 'newchat') { /* app only */ }
-    else if (a === 'undo') { var t3 = selTab(); if (t3 && t3.strokes) { t3.strokes.pop(); drawStrokes(t3); } }
+    else if (a === 'undo') { if (paneTab && paneTab.strokes) { paneTab.strokes.pop(); drawStrokes(paneTab); } }
   });
   win.addEventListener('mouseover', function (e) {
     var b = e.target.closest('[data-tip]');
@@ -598,11 +618,13 @@
     if (b) { var r = local(b.getBoundingClientRect()); tip.textContent = b.getAttribute('data-tip'); tip.style.left = Math.max(6, r.x + r.w / 2 - tip.offsetWidth / 2) + 'px'; tip.style.top = (r.y - 32) + 'px'; tip.classList.add('on'); }
   });
   // two-finger swipe on the sidebar moves between Spaces
-  var swipe = 0, swipeT;
+  var swipe = 0, swipeT, swipeLock = false;
   $('.aw-sb', win).addEventListener('wheel', function (e) {
     if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
-    e.preventDefault(); swipe += e.deltaX; clearTimeout(swipeT); swipeT = setTimeout(function () { swipe = 0; }, 180);
-    if (Math.abs(swipe) > 70) { switchSpace(S.cur + (swipe > 0 ? 1 : -1)); swipe = 0; swipeT = setTimeout(function () {}, 0); }
+    e.preventDefault(); clearTimeout(swipeT); swipeT = setTimeout(function () { swipe = 0; swipeLock = false; }, 220);
+    if (swipeLock) return;
+    swipe += e.deltaX;
+    if (Math.abs(swipe) > 70) { switchSpace(S.cur + (swipe > 0 ? 1 : -1)); swipe = 0; swipeLock = true; }
   }, { passive: false });
 
   // keys, only while the window is under the pointer or focused (pages inside keep their own keys)
@@ -611,7 +633,7 @@
   win.addEventListener('mouseleave', function () { hover = false; });
   document.addEventListener('keydown', function (e) {
     if (!(hover || win.contains(document.activeElement))) return;
-    if (win.classList.contains('cmd-on')) return;
+    if (win.classList.contains('cmd-on')) { if (e.key === 'Escape') { hideCmd(); e.preventDefault(); } return; }
     var mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
     if ((k === '/' && !mod) || (mod && (k === 'k' || k === 'l' || k === 't'))) { var t = selTab(); showCmd(k === 'l' && t && t.kind === 'web' ? t.url : '', k === 'l' ? 'here' : 'new'); e.preventDefault(); }
     else if (mod && k === 's') { toggleSidebar(); e.preventDefault(); }
@@ -640,12 +662,12 @@
   }
   var SHOW = {
     go: function (t) {
-      return moveTo(at('.aw-url')).then(function () { guard(t); return press(); }).then(function () { showCmd('', 'new'); return wait(350); })
+      return moveTo(at('.aw-url')).then(function () { guard(t); return press(); }).then(function () { guard(t); showCmd('', 'new'); return wait(350); })
         .then(function () { return typeInto(t, 'wikipedia.org/wiki/Paper_plane'); })
         .then(function () { guard(t); return wait(600); }).then(function () { guard(t); if (items[0]) items[0].run(); return wait(1400); });
     },
     spaces: function (t) {
-      return moveTo(at('.aw-sp:nth-child(2)')).then(function () { guard(t); return press(); }).then(function () { switchSpace(1); return wait(1200); })
+      return moveTo(at('.aw-sp:nth-child(2)')).then(function () { guard(t); return press(); }).then(function () { guard(t); switchSpace(1); return wait(1200); })
         .then(function () { guard(t); return moveTo(at('.aw-sp:nth-child(3)'), 500); }).then(press).then(function () { guard(t); switchSpace(2); return wait(1200); })
         .then(function () { guard(t); return moveTo(at('.aw-sp:nth-child(1)'), 500); }).then(press).then(function () { guard(t); switchSpace(0); return wait(900); });
     },
@@ -678,7 +700,7 @@
     },
     sketch: function (t) {
       if (S.hidden) toggleSidebar(false);
-      return moveTo(at('[data-a="sketch"]')).then(function () { guard(t); return press(); }).then(function () { newSketch(); return wait(500); })
+      return moveTo(at('[data-a="sketch"]')).then(function () { guard(t); return press(); }).then(function () { guard(t); newSketch(); return wait(500); })
         .then(function () {
           guard(t); S.pen = '#C92A2A';
           var tb = selTab(), box = $('.aw-easel', V[tb.id]), b = at(box, 0, 0), e2 = at(box, 1, 1), Wd = e2.x - b.x, Hd = e2.y - b.y;
@@ -739,9 +761,10 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; placeSpot(); }, { threshold: .4 }).observe(stage);
     $('.tour-steps', tour).addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) step(+b.getAttribute('data-step')); });
     $('[data-show]', card).addEventListener('click', function () { spot.classList.remove('on'); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); setTimeout(function () { show(STEPS[cur].id).then(placeSpot); }, 350); });
-    $('[data-reset]', tour).addEventListener('click', function () { stopAuto(); hideCmd(); Object.keys(V).forEach(function (id) { V[id].remove(); delete V[id]; }); S = fresh(); histUrls = []; render(); placeSpot(); });
+    $('[data-reset]', tour).addEventListener('click', function () { stopAuto(); hideCmd(); win.classList.remove('lib-on', 'peek'); Object.keys(V).forEach(function (id) { V[id].remove(); delete V[id]; }); S = fresh(); histUrls = []; render(); placeSpot(); });
     addEventListener('resize', function () { setTimeout(placeSpot, 50); });
     step(0);
+    document.addEventListener('aere:booted', function () { setTimeout(placeSpot, 1700); });
   }
 
   /* ------------------------------------------------------------------ intro: the mark draws, then opens into the window */

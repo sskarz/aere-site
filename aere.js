@@ -171,7 +171,7 @@
   function ratio(a, b) { var r = a / b; return r >= 10 ? Math.round(r) : r.toFixed(1); }
   function countUp(node, to, dur) {
     if (reduce) { node.textContent = String(to); return; }
-    var t0 = performance.now(), dec = String(to).indexOf('.') >= 0;
+    var t0 = performance.now(), dec = String(to).indexOf('.') >= 0; to = +to;
     (function step(now) {
       var f = clamp((now - t0) / dur), v = to * (1 - Math.pow(1 - f, 3));
       node.textContent = dec ? v.toFixed(1) : String(Math.round(v));
@@ -194,7 +194,7 @@
       } else if (i === 1) {
         bars(host, DATA.start, 'ms'); big.setAttribute('data-to', ratio(DATA.start.safari, DATA.start.aere));
         claim.textContent = 'faster to first paint than Safari.';
-        note.innerHTML = 'Aere is ready in <strong>' + DATA.start.aere + ' ms</strong>. Chrome takes ' + DATA.start.chrome + ' ms, Zen ' + (DATA.start.zen / 1000).toFixed(1) + ' s.';
+        note.innerHTML = 'Aere is ready in <strong>' + DATA.start.aere + ' ms</strong>. Chrome takes ' + DATA.start.chrome + ' ms, Zen ' + (DATA.start.zen / 1000).toFixed(2) + ' s.';
       } else if (i === 2) {
         bars(host, DATA.load, 'ms'); big.setAttribute('data-to', ratio(DATA.load.safari, DATA.load.aere));
         claim.textContent = 'faster page load than Safari.';
@@ -211,7 +211,7 @@
       b.addEventListener('click', function () {
         mem = +b.getAttribute('data-tabs');
         $$('.toggle2 button', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        var s = scenesEl[0]; s.classList.remove('on'); fill(0); void s.offsetWidth; s.classList.add('on'); countUp($('.bignum .n', s), +$('.bignum .n', s).getAttribute('data-to'), 900);
+        var s = scenesEl[0]; s.classList.remove('on'); fill(0); void s.offsetWidth; s.classList.add('on'); countUp($('.bignum .n', s), $('.bignum .n', s).getAttribute('data-to'), 900);
       });
     });
     if (flat) { root.classList.add('flat'); scenesEl.forEach(function (s) { s.classList.add('on'); }); return; }
@@ -221,7 +221,7 @@
       scenesEl.forEach(function (s, j) {
         var was = s.classList.contains('on'), now = j === i;
         s.classList.toggle('on', now);
-        if (now && !was) { var n = $('.bignum .n', s); countUp(n, +n.getAttribute('data-to'), 1000); }
+        if (now && !was) { var n = $('.bignum .n', s); countUp(n, n.getAttribute('data-to'), 1000); }
       });
       tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(j === i)); });
       prog.forEach(function (t, j) { t.classList.toggle('on', j === i); });

@@ -61,7 +61,7 @@
 .aw-row.new { color: var(--ink-2); }
 .aw-row.new svg { width: 18px; height: 18px; }
 .aw-row.in { animation: rowpop .4s cubic-bezier(.3, 1.3, .5, 1); }
-.aw-row.split-mark::after { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2.5px; border-radius: 2px; background: var(--red); }
+.aw-row .sm { position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2.5px; border-radius: 2px; background: var(--red); }
 @keyframes rowpop { from { opacity: 0; transform: translateX(-10px) scale(.97); } }
 .aw-fi { width: 18px; height: 18px; flex: none; border-radius: 50%; display: grid; place-items: center; overflow: hidden; }
 .aw-fi img { width: 16px; height: 16px; display: block; }
@@ -85,6 +85,7 @@
 .aw-sp.on::after { transform: none; opacity: 1; }
 .aw-sp b { position: absolute; right: 3px; bottom: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); color: #F7F5EF; font: 800 8px/13px ui-rounded, system-ui; text-align: center; }
 .aw-sp:hover i { background: #fff; }
+.aw-foot .ib[aria-disabled="true"] { opacity: .3; cursor: default; background: none; }
 .aw-sp.in { animation: rowpop .4s cubic-bezier(.3, 1.3, .5, 1); }
 .aw-tip { position: absolute; z-index: 30; padding: 4px 10px; border-radius: 8px; background: var(--ink); color: #F7F5EF; font-size: 12px; font-weight: 600; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; white-space: nowrap; }
 .aw-tip.on { opacity: 1; transform: none; }
@@ -94,7 +95,7 @@
 .aw.nosb.peek .aw-sb { transform: translateX(6px) translateY(0); box-shadow: none; }
 .aw.nosb.peek .aw-sb { top: 8px; bottom: 8px; height: auto; border-radius: 14px; }
 .aw.nosb.peek .aw-sb::after { content: ""; position: absolute; inset: 0; border: 1.75px solid var(--ink); border-radius: 14px; filter: url(#awob); pointer-events: none; }
-.aw.nosb.peek .aw-sb::before { content: ""; position: absolute; inset: 4px -4px -4px 4px; z-index: -1; border-radius: 14px; background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 2px 2px; }
+.aw.nosb.peek .aw-sb { filter: drop-shadow(4px 4px 0 rgba(21, 21, 21, .85)); }
 .aw-edge { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; z-index: 7; display: none; }
 .aw.nosb .aw-edge { display: block; }
 
@@ -241,6 +242,14 @@
 .vid figcaption b { color: var(--ink); }
 .vid button { font: 700 14px var(--round); border: 2px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 99px; padding: 4px 14px; cursor: pointer; }
 
+/* ---------- the intro: the Aere Browser mark draws, then opens into the window ---------- */
+html.intro-pending body::before { content: ""; position: fixed; inset: 0; z-index: 89; background: var(--paper); }
+.bintro { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--paper) radial-gradient(circle at 9px 9px, var(--dots) 1.1px, transparent 1.7px) 0 0 / 18px 18px; transition: opacity .45s ease; }
+.bintro.lift { opacity: 0; pointer-events: none; }
+.bintro svg { width: min(56vw, 300px); height: auto; overflow: visible; }
+.bintro .ln { fill: none; stroke: var(--ink); stroke-width: 50; stroke-linecap: round; stroke-linejoin: round; }
+.bintro .lsh { fill: none; stroke: url(#chk8); stroke-width: 50; stroke-linecap: round; stroke-linejoin: round; }
+.bintro .bar { fill: var(--accent); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
 .bintro .bar.on { transform: none; }
 .bintro .bsh { fill: url(#chk8); opacity: 0; transition: opacity .2s; }
 .bintro .bsh.on { opacity: 1; }

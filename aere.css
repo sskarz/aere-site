@@ -223,7 +223,9 @@
 .faq details { padding: 14px 18px; }
 .faq summary { font: italic 700 21px/1.25 var(--serif); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 700 22px var(--round); color: var(--accent); }
+.faq summary { padding: 0; position: static; }
+.faq summary::before { content: none; }
+.faq summary::after, .faq details[open] > summary::after { position: static; width: auto; height: auto; margin: 0; background: none; border-radius: 0; transform: none; transition: none; content: "+"; font: 700 22px var(--round); color: var(--accent); }
 .faq details[open] summary::after { content: "\2212"; }
 .faq p { margin: 10px 0 2px; color: var(--ink-2); }
 
@@ -259,3 +261,8 @@
 @media (max-width: 700px) { .aw-stage + .tour::before { content: "Tip: it’s the full window, scaled down. It’s more fun on a bigger screen."; font-size: 14px; color: var(--ink-2); } }
 
 .real img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* QA fixes */
+.vals ~ .small, .stamp2 ~ .small { margin-top: 22px; }
+.term { white-space: pre; }
+@media (max-width: 420px) { header.site nav ul { gap: 4px 12px; } header.site nav a { font-size: 14px; } }
