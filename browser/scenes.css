@@ -1,0 +1,74 @@
+/* Aere Browser page: the drawn scenes (browser/scenes.js) and what moves after the ink lands. */
+.fill-faint { fill: var(--faint); }
+.ink.paper { stroke: var(--card); }
+svg text.tag { font: 700 10px ui-rounded, system-ui, sans-serif; fill: var(--ink); transition: fill .3s ease 1.15s; }
+svg text.tag.k1 { fill: var(--card); }
+.on svg text.tag.k1 { fill: var(--ink); }
+.on svg text.tag.k2 { fill: var(--card); }
+svg text.tag2 { font: 600 10px ui-rounded, system-ui, sans-serif; fill: var(--ink); }
+svg text.tag3 { font: 600 8.5px ui-rounded, system-ui, sans-serif; fill: var(--ink-2); }
+svg text.caps { font: 800 7.5px ui-rounded, system-ui, sans-serif; letter-spacing: .1em; fill: var(--ink-2); }
+.bart g { transform-box: view-box; }
+
+/* why: the weight is cut and the sidebar floats up */
+.why-lift { transform: translateY(14px); }
+.on .why-lift { animation: whylift 1s cubic-bezier(.3, 1.4, .5, 1) 2.15s forwards; }
+.on .why-bob { animation: whybob 4s ease-in-out 3.2s infinite; }
+.on .why-anvil { animation: whydrop .8s cubic-bezier(.5, 0, .9, .4) 2.1s forwards; }
+@keyframes whylift { to { transform: translateY(-6px); } }
+@keyframes whybob { 50% { transform: translateY(-5px) rotate(-.6deg); } }
+@keyframes whydrop { to { transform: translateY(70px) rotate(7deg); opacity: 0; } }
+
+/* agents: Tabs flips to Agents */
+.ag-knob { transition: transform .4s cubic-bezier(.3, 0, .2, 1) 1.15s; }
+.on .ag-knob { transform: translateX(59px); }
+.ag-tabs { transition: opacity .2s ease 1.15s; }
+.on .ag-tabs { opacity: 0; }
+
+/* spaces: the front Space slides away and comes back; the red ring follows */
+.on .sp-front { animation: spslide 4.8s cubic-bezier(.3, 0, .2, 1) 1.4s infinite; }
+.on .sp-ring { animation: spring 4.8s cubic-bezier(.3, 0, .2, 1) 1.4s infinite; }
+@keyframes spslide { 0%, 22% { transform: none; opacity: 1; } 32% { transform: translateX(-46px); opacity: 0; } 38% { transform: translateX(46px); opacity: 0; } 50%, 72% { transform: none; opacity: 1; } 82% { transform: translateX(-46px); opacity: 0; } 88% { transform: translateX(46px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes spring { 0%, 22% { transform: none; } 32%, 72% { transform: translateX(22px); } 82%, 100% { transform: translateX(44px); } }
+
+/* split: a tab is dragged onto the page */
+.sl-tab { transform: none; }
+.on .sl-tab { animation: sltab 1s cubic-bezier(.4, 0, .2, 1) .9s forwards; }
+@keyframes sltab { 70% { transform: translate(120px, -58px) rotate(-3deg); opacity: 1; } 100% { transform: translate(128px, -62px); opacity: 0; } }
+
+/* tidy: the mess is swept, a folder appears */
+.td-mess { transition: opacity .35s ease 1.25s, transform .5s ease 1.1s; }
+.on .td-mess { opacity: 0; transform: translateX(26px) rotate(4deg); }
+
+/* plane: flies its path into a small window */
+.pl-plane { offset-path: path("M10 110 C40 104 56 46 76 44 C96 42 104 62 140 70"); offset-distance: 0%; offset-rotate: auto; opacity: 0; }
+.on .pl-plane { animation: plfly 1.1s cubic-bezier(.4, 0, .3, 1) .5s forwards; }
+@keyframes plfly { 0% { opacity: 1; offset-distance: 0%; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.pl-win { transform-origin: 173px 63px; transform-box: view-box; transform: scale(.6); }
+.on .pl-win { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) 1.4s forwards; }
+
+/* pip: the video pops out */
+.pp-pop { transform-origin: 85px 58px; transform-box: view-box; transform: scale(.4); }
+.on .pp-pop { animation: pop .55s cubic-bezier(.3, 1.5, .5, 1) .95s forwards; }
+@keyframes pop { to { transform: none; } }
+
+/* the agents section */
+.agents2 .art { max-width: 640px; }
+.beta { display: inline-block; font: 700 15px/1 var(--hand); color: var(--accent); border: 2px solid var(--accent); border-radius: 8px; padding: 5px 9px 3px; transform: rotate(-6deg); vertical-align: middle; margin-left: 10px; position: relative; top: -10px; }
+.who { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.who li { font-weight: 700; font-size: 15px; padding: 6px 13px; border: 1.75px solid var(--ink); border-radius: 99px; background: var(--card); box-shadow: 2px 2px 0 var(--ink); }
+.why2 .art { max-width: 520px; }
+.why2 .lede { max-width: 30ch; }
+.vigs.b8 h3 { font-size: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .why-lift, .on .why-lift { transform: translateY(-6px); animation: none; }
+  .on .why-anvil { animation: none; opacity: 0; }
+  .on .why-bob, .on .sp-front, .on .sp-ring, .on .sl-tab { animation: none; }
+  .sl-tab { opacity: 0; }
+  .td-mess { opacity: 0; }
+  .pl-plane { display: none; }
+  .pl-win, .pp-pop { transform: none; animation: none !important; }
+  .ag-knob { transform: translateX(59px); }
+  svg text.tag.k1 { fill: var(--ink); } svg text.tag.k2 { fill: var(--card); }
+  .ag-tabs { opacity: 0; }
+}

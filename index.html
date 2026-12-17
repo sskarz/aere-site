@@ -3,86 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aere: calm software, drawn by hand</title>
-  <meta name="description" content="Aere makes a calm, hand-drawn browser for the Mac and a private keyboard for the iPhone. No accounts, no analytics.">
+  <title>Aere: calm software for Mac and iPhone</title>
+  <meta name="description" content="Aere makes a fast, open-source browser for the Mac and a private dictation keyboard for the iPhone. No accounts, no analytics.">
   <link rel="canonical" href="https://aere.sanskar.dev/">
-  <meta property="og:title" content="Aere: calm software, drawn by hand">
-  <meta property="og:description" content="Aere makes a calm, hand-drawn browser for the Mac and a private keyboard for the iPhone. No accounts, no analytics.">
+  <meta property="og:title" content="Aere: calm software for Mac and iPhone">
+  <meta property="og:description" content="A fast, open-source Mac browser and a private iPhone keyboard. No accounts, no analytics.">
   <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="brand.css">
-  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__aere)document.documentElement.classList.remove('js')},2500);</script>
-  <script src="brand.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261217b">
+  <link rel="stylesheet" href="aere.css?v=20261217b">
+  <script>(function (d) { var h = d.documentElement; h.classList.add('js'); setTimeout(function () { if (!window.__aere) h.classList.remove('js'); }, 2500); })(document);</script>
+  <script src="aere.js?v=20261217b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="chk" width="3" height="3" patternUnits="userSpaceOnUse"><rect class="chk" width="1.5" height="1.5"/><rect class="chk" x="1.5" y="1.5" width="1.5" height="1.5"/></pattern></defs></svg>
 
-<div class="win">
-  <aside class="sb">
-    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="url" aria-hidden="true"><span>aere.sanskar.dev</span><b>/</b></div>
-    <nav aria-label="Sections">
-      <h4>Pinned</h4>
-        <a class="tab on" href="#aere" data-sec="aere"><i>A</i>Aere</a>
-        <a class="tab" href="#browser" data-sec="browser"><i>B</i>Aere Browser</a>
-        <a class="tab" href="#keyboard" data-sec="keyboard"><i>K</i>Aere Keyboard</a>
-        <a class="tab" href="#why" data-sec="why"><i>✎</i>Why Aere</a>
-      <h4>Today</h4>
-        <a class="tab ext" href="browser/"><i>→</i>Aere Browser page</a>
-        <a class="tab ext" href="keyboard/"><i>→</i>Aere Keyboard page</a>
-        <a class="tab ext" href="https://github.com/sskarz/aere-browser"><i>↗</i>Browser on GitHub</a>
-        <a class="tab ext" href="https://github.com/sskarz/aere-keyboard"><i>↗</i>Keyboard on GitHub</a>
-        <a class="tab ext" href="privacy.html"><i>·</i>Privacy</a>
-        <a class="tab ext" href="support.html"><i>·</i>Support</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Aere home"><img src="assets/mark.svg" alt="" width="30" height="30"><span>Aere</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="browser/">Browser</a></li>
+        <li><a href="keyboard/">Keyboard</a></li>
+        <li><a href="#open">Open source</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
     </nav>
-    <div class="dots" role="group" aria-label="Spaces"><button type="button" data-sp="coral" style="background:var(--coral)" aria-label="Coral Space" class="on"></button><button type="button" data-sp="blue" style="background:var(--blue)" aria-label="Blue Space"></button><button type="button" data-sp="green" style="background:var(--green)" aria-label="Green Space"></button><button type="button" data-sp="sun" style="background:var(--sun)" aria-label="Yellow Space"></button></div>
-  </aside>
-  <main class="page" id="main" tabindex="0" aria-label="Aere">
-    <section class="sec" id="aere" data-url="/" data-sp="coral" aria-labelledby="aere-t">
-      <p class="tag rise">Calm software, drawn by hand</p>
-      <h1 id="aere-t" class="rise" style="--d:.08s">Two tools.<br>One <span class="under">pen.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="dr" pathLength="1" d="M4 12 C60 4 120 16 180 8 S260 10 296 6"/></svg></span></h1>
-      <p class="l rise" style="--d:.2s">A browser for your Mac and a keyboard for your iPhone, made by one person in the same hand-drawn style. No accounts. No analytics.</p>
-      <div class="row">
-        <a class="pcard wob rise" style="--d:.3s;max-width:310px" href="browser/">
-          <div class="ic"><img class="mk" src="assets/browser-mark.svg" alt="" width="38" height="38"><span class="tag">macOS</span></div><h3>Aere Browser</h3><p>Spaces, vertical tabs, Split View and Peek on system WebKit.</p><b>See the browser →</b></a>
-        <a class="pcard wob rise" style="--d:.42s;max-width:310px" href="keyboard/">
-          <div class="ic"><img class="mk k" src="assets/mark.svg" alt="" width="38" height="38"><span class="tag">iPhone</span></div><h3>Aere Keyboard</h3><p>Say it messy, send it clean. Private dictation that tidies itself.</p><b>See the keyboard →</b></a>
-      </div>
-    </section>
-    <section class="sec" id="browser" data-url="/browser" data-sp="blue" aria-labelledby="browser-t">
-      <p class="tag rise">macOS 26 · free · open source</p>
-      <h2 id="browser-t" class="rise" style="--d:.08s">A calm browser,<br>sketched in.</h2>
-      <p class="l rise" style="--d:.2s">Spaces, a vertical sidebar, a Command Bar, Split View and Peek. Built on Apple's own WebKit, so it stays light on memory and battery.</p>
-      <div class="cmd rise" style="--d:.3s" data-cmd data-words="field,new space,peek" aria-hidden="true"><div class="q"><span class="ty"></span><i class="cur"></i></div><div class="res"><div><span>Field Notes</span><small>tab · Work</small></div><div><span>New Space</span><small>command</small></div><div><span>Peek a link</span><small>⇧-click</small></div></div></div>
-      <div class="row rise" style="--d:.4s"><a class="btn" href="browser/">Explore the browser</a><a class="btn ghost" href="https://github.com/sskarz/aere-browser/releases/latest" data-dmg>Download</a><a class="btn ghost" href="https://github.com/sskarz/aere-browser">GitHub</a></div>
-    </section>
-    <section class="sec" id="keyboard" data-url="/keyboard" data-sp="green" aria-labelledby="keyboard-t">
-      <p class="tag rise">iPhone · on the App Store</p>
-      <h2 id="keyboard-t" class="rise" style="--d:.08s">Say it messy.<br>Send it clean.</h2>
-      <div class="split2">
-        <div class="rise" style="--d:.2s;align-items:flex-start"><div class="phone" data-untangle data-clean="Let's push this to Thursday." aria-hidden="true"><div class="m">um so like I was thinking we could maybe um push the thing to thursday</div><div class="c"></div><div class="kbd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-        <div>
-          <p class="l rise" style="--d:.3s">Dictate the way you talk. Aere writes clean, concise text on your iPhone. No servers, no accounts, no analytics.</p>
-          <div class="row rise" style="--d:.4s"><a class="btn" href="https://apps.apple.com/app/id6838060251">Get it on the App Store</a><a class="btn ghost" href="keyboard/">How it works</a><a class="btn ghost" href="https://github.com/sskarz/aere-keyboard">GitHub</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero2" aria-labelledby="hero-t">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Aere</p>
+        <h1 id="hero-t">Calm software<br>for <span class="red">every day.</span></h1>
+        <p class="sub">A browser for your Mac. A keyboard for your iPhone.</p>
+        <div class="cta">
+          <a class="btn" href="browser/">Aere Browser</a>
+          <a class="btn ghost" href="keyboard/">Aere Keyboard</a>
         </div>
+        <p class="meta"><span>No accounts</span><span>No analytics</span><span>Open source</span></p>
       </div>
-    </section>
-    <section class="sec" id="why" data-url="/about" data-sp="sun" aria-labelledby="why-t">
-      <h2 id="why-t" class="rise">Private. Native. Handmade.</h2>
-      <p class="l rise" style="--d:.1s">Aere is used every day by the person who makes it. Everything is drawn in one style: ink outlines, hard checker shadows, dot-grid paper and a single red accent used like a text cursor.</p>
-      <div class="row">
-        <div class="pcard wob rise" style="--d:.2s"><h3>Private</h3><p>No accounts, no analytics. What you do stays with you.</p></div>
-        <div class="pcard wob rise" style="--d:.3s"><h3>Native</h3><p>Swift and Apple's own frameworks, so it feels at home and stays light.</p></div>
-        <div class="pcard wob rise" style="--d:.4s"><h3>Handmade</h3><p>Every outline wobbles a little, on purpose.</p></div>
+      <figure class="shots scene now" aria-label="Aere Browser on a Mac and Aere Keyboard on an iPhone">
+        <a class="mac fade" href="browser/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/browser-window-dark.jpg"><img src="assets/browser-window-light.jpg" alt="Aere Browser with a page open beside its sidebar" width="1600" height="1032"></picture></a>
+        <a class="ph fade" style="--d:.25s" href="keyboard/"><img src="assets/keyboard-phone.jpg" alt="Aere Keyboard turning “um, let’s meet at 5, actually 6” into “Let’s meet at 6.”" width="560" height="1161"></a>
+        <figcaption class="hand fade" style="--d:.5s">real screenshots, both apps</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec2 scene" aria-labelledby="two-t">
+    <div class="wrap">
+      <h2 class="h wr" id="two-t">Two tools.</h2>
+      <div class="prods">
+        <a class="prod sheet fade" href="browser/">
+          <div class="top"><img src="assets/browser-mark.svg" alt="" width="44" height="44"><span class="pill">macOS</span></div>
+          <h3>Aere Browser</h3>
+          <div class="stage2 v-spaces"><div class="mini"><div class="sbm"><i></i><i></i><i></i><span class="dotsm"><span></span><span></span><span></span><span></span></span></div><div class="pgm"><b></b><b></b><b></b><b></b></div></div></div>
+          <p class="stat"><span>2.4×</span> less memory than Safari.</p>
+          <p>Spaces, a sidebar and a Command Bar for people who loved Arc. Free and open source. Try it right on its page.</p>
+          <b class="go">See the browser &rarr;</b>
+        </a>
+        <a class="prod sheet fade" style="--d:.1s" href="keyboard/">
+          <div class="top"><img src="assets/mark.svg" alt="" width="44" height="44"><span class="pill">iPhone</span></div>
+          <h3>Aere Keyboard</h3>
+          <div class="stage2 v-cmd"><div class="cbar"><div class="cq"><span class="ty">um so, meet at six</span><i></i></div><div class="cr"><div><span>Meet at six?</span><small>clean</small></div></div></div></div>
+          <p class="stat">Say it messy. <span>Send it clean.</span></p>
+          <p>Dictation that tidies itself, on your phone and nowhere else.</p>
+          <b class="go">See the keyboard &rarr;</b>
+        </a>
       </div>
-      <p class="foot rise" style="--d:.5s"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="https://github.com/sskarz/aere-browser">Aere Browser on GitHub</a><a href="https://github.com/sskarz/aere-keyboard">Aere Keyboard on GitHub</a></p>
-    </section>
-    <div class="hint" aria-hidden="true">scroll · the sidebar follows you</div>
-  </main>
-</div>
-<script>window.__aere=1;</script>
+    </div>
+  </section>
+
+  <section class="sec2 scene" id="open" aria-labelledby="how-t">
+    <div class="wrap">
+      <h2 class="h wr" id="how-t">The way Aere is made.</h2>
+      <div class="vals">
+        <div class="sheet fade"><h3>Private</h3><p>No accounts, no analytics. What you do stays with you.</p></div>
+        <div class="sheet fade" style="--d:.08s"><h3>Native</h3><p>Swift and Apple&rsquo;s own frameworks, so it feels at home and stays light.</p></div>
+        <div class="sheet fade" style="--d:.16s"><h3>Open</h3><p>The browser is GPLv3 and the keyboard is on GitHub. Read every line.</p></div>
+        <div class="sheet fade" style="--d:.24s"><h3>Handmade</h3><p>Every outline wobbles a little, on purpose.</p></div>
+      </div>
+      <p class="small fade" style="--d:.3s"><a href="https://github.com/sskarz/aere-browser">Browser on GitHub</a> &middot; <a href="https://github.com/sskarz/aere-keyboard">Keyboard on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Aere home"><img src="assets/mark.svg" alt="" width="26" height="26"><span>Aere</span></a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="https://github.com/sskarz/aere-browser">Browser on GitHub</a></li>
+        <li><a href="https://github.com/sskarz/aere-keyboard">Keyboard on GitHub</a></li>
+      </ul>
+    </nav>
+    <small>&copy; 2026 Sanskar Thapa. Mac, iPhone and App Store are trademarks of Apple Inc.</small>
+  </div>
+</footer>
 </body>
 </html>
