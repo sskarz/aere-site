@@ -257,3 +257,5 @@
 .shots figcaption { position: absolute; left: 4%; bottom: 1%; font-size: 20px; color: var(--ink-2); }
 .hero3 .try-note { margin-top: 4px; }
 @media (max-width: 700px) { .aw-stage + .tour::before { content: "Tip: it’s the full window, scaled down. It’s more fun on a bigger screen."; font-size: 14px; color: var(--ink-2); } }
+
+.real img { display: block; width: 100%; height: auto; border-radius: 10px; }
