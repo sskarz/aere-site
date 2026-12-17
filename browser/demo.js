@@ -100,7 +100,8 @@
   /* ------------------------------------------------------------------ state */
   var nextId = 1;
   function tab(url, title, extra) {
-    var t = { id: 't' + (nextId++), kind: 'web', url: url, title: title || titleFor(url), hist: [url], hi: 0 };
+    var t = { id: 't' + (nextId++), kind: 'web', url: url, title: title || titleFor(url), hist: [url], hi: 0, ht: {} };
+    t.ht[url] = t.title;
     for (var k in extra) t[k] = extra[k];
     return t;
   }
@@ -109,7 +110,7 @@
     nextId = 1;
     var wb = tab(WIKI + 'Web_browser');
     var personal = { name: 'Personal', pinned: [tab(WIKI + 'Main_Page'), tab(osm('-122.53,37.69,-122.35,37.83'), 'Map · San Francisco')],
-      today: [wb, tab('https://www.youtube.com/embed/aqz-KE-bpKQ', 'Big Buck Bunny – YouTube'), tab('https://archive.org/', 'Internet Archive')], sel: wb.id };
+      today: [wb, tab('https://www.youtube.com/embed/aqz-KE-bpKQ', 'Big Buck Bunny – YouTube'), tab(WIKI + 'Paper_plane'), tab('https://archive.org/', 'Internet Archive')], sel: wb.id };
     var wk = tab(WIKI + 'WebKit');
     var work = { name: 'Work', badge: 'W', pinned: [tab(bing('webkit release notes'))],
       today: [wk, tab(WIKI + 'Swift_(programming_language)', 'Swift – Wikipedia'), tab('https://example.com/', 'Example Domain')], sel: wk.id };
@@ -340,6 +341,7 @@
   function select(id) {
     var f = find(id); if (!f) return;
     var sp = S.spaces[f.space];
+    if (f.folder) f.folder.open = true;
     sp.sel = id; S.seg = 'tabs';
     if (f.space !== S.cur) switchSpace(f.space); else render();
     var t = f.tab; if (t.kind === 'web' && V[t.id] && V[t.id]._url === t.url) hideLoad();
@@ -357,25 +359,26 @@
     var sp = S.spaces[f.space], at0 = flat(sp).indexOf(f.tab);
     f.list.splice(f.idx, 1);
     if (f.folder && !f.folder.items.length) { var fl = find(f.folder.id); if (fl) fl.list.splice(fl.idx, 1); }
+    var inSplit = sp.split && sp.split.indexOf(id) >= 0;
     if (sp.split) { sp.split = sp.split.filter(function (x) { return x !== id; }); if (sp.split.length < 2) sp.split = null; }
-    if (sp.sel === id) { var rest = flat(sp); sp.sel = rest.length ? rest[Math.min(at0, rest.length - 1)].id : null; if (!sp.today.length && !sp.pinned.length) sp.sel = null; }
+    if (sp.sel === id) { var rest = flat(sp); sp.sel = rest.length ? rest[Math.min(at0, rest.length - 1)].id : null; if (!sp.today.length && !sp.pinned.length) sp.sel = null; if (inSplit && sp.split) sp.sel = sp.split[sp.split.length - 1]; }
     if (V[id]) { V[id].remove(); delete V[id]; }
     render(); emit('close');
   }
   function open(url, title) {
     var t = tab(url, title); var sp = space();
-    sp.today.unshift(t); sp.split = null; sp.sel = t.id; S.fresh = t.id; S.seg = 'tabs';
+    sp.today.unshift(t); sp.sel = t.id; S.fresh = t.id; S.seg = 'tabs';
     render(); emit('nav');
     return t;
   }
   function navigate(t, url) {
     t.hist = t.hist.slice(0, t.hi + 1); t.hist.push(url); t.hi = t.hist.length - 1;
-    t.url = url; t.title = titleFor(url); render(); emit('nav');
+    t.url = url; t.title = titleFor(url); if (t.ht) t.ht[url] = t.title; render(); emit('nav');
   }
   function go(d) {
     var t = selTab(); if (!t || !t.hist) return;
     var n = t.hi + d; if (n < 0 || n >= t.hist.length) return;
-    t.hi = n; t.url = t.hist[n]; t.title = titleFor(t.url); render();
+    t.hi = n; t.url = t.hist[n]; t.title = (t.ht && t.ht[t.url]) || titleFor(t.url); render();
   }
   function reload() {
     var t = selTab(); if (!t || t.kind !== 'web') return;
@@ -394,7 +397,7 @@
   }
   function newSketch() {
     var sp = space(), t = sketch('Sketchbook ' + (flat(sp).filter(function (x) { return x.kind === 'sketch'; }).length + 1));
-    sp.today.unshift(t); sp.split = null; sp.sel = t.id; S.fresh = t.id; render();
+    sp.today.unshift(t); sp.sel = t.id; S.fresh = t.id; render();
     return t;
   }
   // Group Today Tabs: the app asks the on-device model. Here, tabs from one site go in a folder named for it.
@@ -412,6 +415,7 @@
       else out.push(g[0]);
     });
     sp.today = out; render(); emit('tidy');
+    if (!out.some(function (x) { return x.kind === 'folder'; })) flashTip('Nothing to group yet', $('[data-a="tidy"]', win));
   }
   function newFolder() {
     var sp = space(); sp.pinned.push({ id: 'f' + (nextId++), kind: 'folder', title: 'New Folder', items: [] }); render();
@@ -486,6 +490,7 @@
   function hideCmd() { win.classList.remove('cmd-on'); try { win.focus({ preventScroll: true }); } catch (e) {} }
   input.addEventListener('input', results);
   input.addEventListener('keydown', function (e) {
+    if (auto && e.isTrusted) stopAuto();
     if (e.key === 'ArrowDown') { hi = Math.min(items.length - 1, hi + 1); drawList(); e.preventDefault(); }
     else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); drawList(); e.preventDefault(); }
     else if (e.key === 'Enter') { if (items[hi]) items[hi].run(); e.preventDefault(); }
@@ -579,6 +584,7 @@
   win.addEventListener('pointercancel', function (e) { endDrag(e, true); });
   win.addEventListener('mouseleave', function () { if (S.hidden) win.classList.remove('peek'); });
   var edge = $('.aw-edge', win), sbEl = $('.aw-sb', win);
+  edge.addEventListener('click', function () { if (S.hidden) toggleSidebar(false); });
   edge.addEventListener('mouseenter', function () { if (S.hidden) win.classList.add('peek'); });
   edge.addEventListener('mouseleave', function (e) { if (S.hidden && !(e.relatedTarget && sbEl.contains(e.relatedTarget))) win.classList.remove('peek'); });
   $('.aw-sb', win).addEventListener('mouseleave', function () { if (S.hidden && !win.classList.contains('lib-on') && !win.classList.contains('cmd-on')) win.classList.remove('peek'); });
@@ -633,6 +639,7 @@
   win.addEventListener('mouseleave', function () { hover = false; });
   document.addEventListener('keydown', function (e) {
     if (!(hover || win.contains(document.activeElement))) return;
+    if (auto && !/^(Shift|Meta|Control|Alt)$/.test(e.key)) stopAuto();
     if (win.classList.contains('cmd-on')) { if (e.key === 'Escape') { hideCmd(); e.preventDefault(); } return; }
     var mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
     if ((k === '/' && !mod) || (mod && (k === 'k' || k === 'l' || k === 't'))) { var t = selTab(); showCmd(k === 'l' && t && t.kind === 'web' ? t.url : '', k === 'l' ? 'here' : 'new'); e.preventDefault(); }

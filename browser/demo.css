@@ -98,6 +98,7 @@
 .aw.nosb.peek .aw-sb { filter: drop-shadow(4px 4px 0 rgba(21, 21, 21, .85)); }
 .aw-edge { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; z-index: 7; display: none; }
 .aw.nosb .aw-edge { display: block; }
+@media (pointer: coarse) { .aw-edge { width: 70px; } }
 
 /* the page card */
 .aw-main { position: absolute; left: 260px; top: 8px; right: 8px; bottom: 8px; transition: left .38s cubic-bezier(.3, 0, .2, 1); z-index: 3; }

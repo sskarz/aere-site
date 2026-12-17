@@ -264,5 +264,7 @@
 
 /* QA fixes */
 .vals ~ .small, .stamp2 ~ .small { margin-top: 22px; }
-.term { white-space: pre; }
+.term [data-line] { white-space: pre; }
 @media (max-width: 420px) { header.site nav ul { gap: 4px 12px; } header.site nav a { font-size: 14px; } }
+@media (prefers-color-scheme: dark) { img[src$="browser-mark.svg"] { filter: invert(1) hue-rotate(180deg) saturate(1.4); } }
+@media (min-width: 760px) { footer.site small { grid-column: 1 / -1; } }
