@@ -268,3 +268,10 @@
 @media (max-width: 420px) { header.site nav ul { gap: 4px 12px; } header.site nav a { font-size: 14px; } }
 @media (prefers-color-scheme: dark) { img[src$="browser-mark.svg"] { filter: invert(1) hue-rotate(180deg) saturate(1.4); } }
 @media (min-width: 760px) { footer.site small { grid-column: 1 / -1; } }
+/* the drawn speed charts (browser page, via browser/scenes.js) */
+.bars.drawn { display: block; }
+.dbars { width: 100%; height: auto; overflow: visible; display: block; }
+.dbars text.bn { font-family: var(--round); font-weight: 700; fill: var(--ink-2); }
+.dbars text.bn.me { fill: var(--ink); }
+.dbars text.bv { fill: var(--ink); }
+.dbars text.bv.red { fill: var(--accent); }
