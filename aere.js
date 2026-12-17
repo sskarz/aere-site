@@ -158,6 +158,7 @@
     return (n < 10 ? n.toFixed(1) : Math.round(n)) + ' mW';
   }
   function bars(host, data, unit) {
+    if (window.AerePen) return drawnBars(host, data, unit);
     var keys = Object.keys(data).sort(function (a, b) { return data[a] - data[b]; });
     var max = Math.max.apply(null, keys.map(function (k) { return data[k]; }));
     host.innerHTML = '';
@@ -167,6 +168,25 @@
       d.innerHTML = '<span class="nm">' + BR[k] + '</span><div class="tr"><i class="fill"></i><b class="val">' + fmt(data[k], unit) + '</b></div>';
       host.appendChild(d);
     });
+  }
+  /* The same chart in ink: a hand-drawn box per browser, Aere's filled red, the rest hatched. Redraws each time its
+     scene comes on (the .draw/.pop transitions key off .on). */
+  function drawnBars(host, data, unit) {
+    var P = window.AerePen, keys = Object.keys(data).sort(function (a, b) { return data[a] - data[b]; });
+    var max = Math.max.apply(null, keys.map(function (k) { return data[k]; })), narrow = (host.clientWidth || innerWidth) < 520;
+    var rowH = 56, W0 = narrow ? 76 : 104, span = narrow ? 196 : 330, VW = narrow ? 360 : 560, fs = narrow ? 18 : 16;
+    host.innerHTML = '';
+    host.classList.add('drawn');
+    var svg = P.el('svg', { viewBox: '0 0 ' + VW + ' ' + (keys.length * rowH + 30), 'class': 'dbars', 'aria-hidden': 'true' }, host);
+    keys.forEach(function (k, i) {
+      var y = 26 + i * rowH, w = Math.max(14, data[k] / max * span), me = k === 'aere', d = 0.15 + i * 0.14;
+      P.text(svg, W0 - 12, y + 20, BR[k], { cls: 'bn' + (me ? ' me' : ''), size: fs, anchor: 'end', d: d });
+      P.shape(svg, P.pen.rect(W0 + 4, y + 4, w, 28, 7), 'fill-chk', d + 0.35);
+      P.shape(svg, P.pen.rect(W0, y, w, 28, 7), me ? 'fill-red' : 'fill-card', d + 0.35);
+      P.ink(svg, P.pen.box(W0, y, w, 28, 7, 11 + i * 7, 0.8), { d: d, t: 0.45 + w / 900, w: me ? 2.6 : 2 });
+      P.text(svg, W0 + w + 16, y + 21, fmt(data[k], unit), { cls: 'hand bv' + (me ? ' red' : ''), size: narrow ? 21 : 19, d: d + 0.5 });
+    });
+    P.text(svg, VW - 4, 12, 'shorter is better', { cls: 'hand dim', size: narrow ? 16 : 14, anchor: 'end', d: 1.1 });
   }
   function ratio(a, b) { var r = a / b; return r >= 10 ? Math.round(r) : r.toFixed(1); }
   function countUp(node, to, dur) {

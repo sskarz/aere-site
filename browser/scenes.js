@@ -352,6 +352,8 @@
     }
   };
 
+  window.AerePen = { pen: pen, ink: ink, shape: shape, text: text, el: el, rough: rough };
+
   var nodes = document.querySelectorAll('[data-bart]');
   for (var n = 0; n < nodes.length; n++) { var fn = ART[nodes[n].getAttribute('data-bart')]; if (fn) fn(nodes[n]); }
 })();
