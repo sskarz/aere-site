@@ -263,6 +263,7 @@
 .real img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
 /* QA fixes */
+.vals ~ .cta { margin-top: 28px; }
 .vals ~ .small, .stamp2 ~ .small { margin-top: 22px; }
 .term [data-line] { white-space: pre; }
 @media (max-width: 420px) { header.site nav ul { gap: 4px 12px; } header.site nav a { font-size: 14px; } }

@@ -182,11 +182,13 @@ svg text.dim { fill: var(--ink-2); }
 .btn:active::before { transform: translate(1px, 1px); }
 .btn.ghost { --face: var(--card); color: var(--ink); }
 .btn.ghost:hover { color: var(--ink); }
+.btn-icon { width: 1.15em; height: 1.15em; flex: none; display: block; }
 
 /* ---------- Header / footer ---------- */
 
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-block: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); flex: none; }
+header.site nav { min-width: 0; }
 .brand img { display: block; width: 30px; height: 30px; }
 .brand span { font: italic 700 25px/1 var(--serif); letter-spacing: -.01em; }
 header.site nav ul, footer.site nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
@@ -363,7 +365,7 @@ section.get { padding-bottom: 20px; }
 .stamp-edge path { stroke-width: 2.4; }
 .stamp h2 { font-size: clamp(38px, 9vw, 64px); margin: 0 0 .15em; }
 .stamp p { margin: 0; font-size: 18px; }
-.stamp .stamp-cta { margin-top: 18px; }
+.stamp .stamp-cta { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
 
 /* ---------- Document pages (privacy, terms, support) ---------- */
 
@@ -436,8 +438,9 @@ main.doc { padding-block: 16px 20px; }
 .faq ul li::marker, .faq ol li::marker { color: var(--accent); }
 .faq details[open] > div { animation: inkin .35s var(--pen); }
 @keyframes inkin { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-.contact { margin-top: 44px; padding: 22px 22px 8px; max-width: 760px; }
+.contact { margin-top: 44px; padding: 22px 22px 12px; max-width: 760px; }
 .contact h2 { font-size: 28px; }
+.contact .cta { margin: 14px 0 18px; }
 .contact .meta { color: var(--ink-2); font-size: 15px; }
 
 /* ---------- Intro overlay & page "redraw" ---------- */
