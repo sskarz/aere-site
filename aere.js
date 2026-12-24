@@ -144,18 +144,16 @@
   }
 
   /* ---------------------------------------------------------------- PERFORMANCE STAGE
-     Numbers: docs/features/m17-performance.md in sskarz/aere-browser (2026-12-04, M4 Pro, medians of 3 runs). */
+     Numbers: docs/features/benchmark-2026-12-18-results/round3/summary.md in sskarz/aere-browser
+     (2026-12-22, M5 Pro, medians of 3 runs). No page load or battery scene: later tests don't show a lead there. */
   var BR = { aere: 'Aere', safari: 'Safari', chrome: 'Chrome', zen: 'Zen' };
   var DATA = {
-    mem: { 10: { aere: 581, chrome: 842, safari: 1156, zen: 2985 }, 30: { aere: 958, chrome: 1343, safari: 2322, zen: 5532 } },
-    start: { aere: 460, chrome: 502, zen: 1168, safari: 1261 },
-    load: { aere: 12, chrome: 32, zen: 36, safari: 76 },
-    energy: { chrome: 4.5, aere: 6.1, safari: 32.5, zen: 82.6 }
+    mem: { 10: { aere: 522, chrome: 746, safari: 799, zen: 1433 }, 20: { aere: 693, chrome: 970, safari: 1296, zen: 1462 } },
+    start: { aere: 525, chrome: 767, safari: 956, zen: 1228 }
   };
   function fmt(n, unit) {
     if (unit === 'MB') return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + ' GB' : Math.round(n) + ' MB';
-    if (unit === 'ms') return n >= 1000 ? (n / 1000).toFixed(2) + ' s' : Math.round(n) + ' ms';
-    return (n < 10 ? n.toFixed(1) : Math.round(n)) + ' mW';
+    return n >= 1000 ? (n / 1000).toFixed(2) + ' s' : Math.round(n) + ' ms';
   }
   function bars(host, data, unit) {
     if (window.AerePen) return drawnBars(host, data, unit);
@@ -203,7 +201,7 @@
     var root = $('.perf'); if (!root) return;
     var scenesEl = $$('.pscene', root), tabs = $$('.ptabs button', root), prog = $$('.pprog i', root);
     var flat = reduce || !('IntersectionObserver' in window);
-    var mem = 30;
+    var mem = 20;
     function fill(i) {
       var s = scenesEl[i], big = $('.bignum .n', s), claim = $('.pclaim', s), note = $('.pnote', s), host = $('.bars', s);
       if (i === 0) {
@@ -211,18 +209,10 @@
         big.setAttribute('data-to', ratio(m.safari, m.aere));
         claim.textContent = 'less memory than Safari with ' + mem + ' tabs open.';
         note.innerHTML = '<strong>' + ratio(m.zen, m.aere) + '×</strong> less than Zen, <strong>' + ratio(m.chrome, m.aere) + '×</strong> less than Chrome. Same WebKit as Safari, without the extra weight.';
-      } else if (i === 1) {
+      } else {
         bars(host, DATA.start, 'ms'); big.setAttribute('data-to', ratio(DATA.start.safari, DATA.start.aere));
         claim.textContent = 'faster to first paint than Safari.';
         note.innerHTML = 'Aere is ready in <strong>' + DATA.start.aere + ' ms</strong>. Chrome takes ' + DATA.start.chrome + ' ms, Zen ' + (DATA.start.zen / 1000).toFixed(2) + ' s.';
-      } else if (i === 2) {
-        bars(host, DATA.load, 'ms'); big.setAttribute('data-to', ratio(DATA.load.safari, DATA.load.aere));
-        claim.textContent = 'faster page load than Safari.';
-        note.innerHTML = 'A news article loads in <strong>' + DATA.load.aere + ' ms</strong>, against ' + DATA.load.chrome + ' for Chrome and ' + DATA.load.zen + ' for Zen.';
-      } else {
-        bars(host, DATA.energy, 'mW'); big.setAttribute('data-to', ratio(DATA.energy.safari, DATA.energy.aere));
-        claim.textContent = 'less idle energy than Safari, 30 tabs.';
-        note.innerHTML = 'Zen burns <strong>' + ratio(DATA.energy.zen, DATA.energy.aere) + '×</strong> more. <strong>Chrome still idles lower</strong> (' + DATA.energy.chrome + ' mW). That is the next thing on the list.';
       }
       big.textContent = flat || scenesEl[i].classList.contains('on') ? big.getAttribute('data-to') : '0';
     }
