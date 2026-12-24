@@ -108,9 +108,10 @@
 
 /* ---------- performance stage (Apple-keynote style) ---------- */
 .perf { position: relative; height: 250vh; margin-top: 0; }
-.perf.flat { height: auto; }
-.perf-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: start; padding-top: clamp(20px, 4vh, 48px); box-sizing: border-box; overflow: hidden; }
-.perf.flat .perf-pin { position: static; height: auto; padding-block: 30px; }
+.perf.flat, html:not(.js) .perf { height: auto; }
+/* as tall as its content, so the footnote follows right under the chart and nothing is cut off on short screens */
+.perf-pin { position: sticky; top: 0; padding-block: clamp(20px, 4vh, 48px) 8px; }
+.perf.flat .perf-pin, html:not(.js) .perf-pin { position: static; padding-block: 30px 8px; }
 .perf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 4px; }
 .perf-head h2 { font-size: clamp(28px, 4.6vw, 44px); margin: 0; }
 .ptabs { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -120,8 +121,9 @@
 .pscenes { position: relative; display: grid; }
 .pscene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .45s ease, transform .45s var(--pen), visibility 0s linear .45s; pointer-events: none; }
 .pscene.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
-.perf.flat .pscenes { display: block; }
-.perf.flat .pscene { opacity: 1; visibility: visible; transform: none; margin-bottom: 70px; }
+.perf.flat .pscenes, html:not(.js) .pscenes { display: block; }
+.perf.flat .pscene, html:not(.js) .pscene { opacity: 1; visibility: visible; transform: none; margin-bottom: 70px; }
+.perf.flat .pscene:last-child, html:not(.js) .pscene:last-child { margin-bottom: 0; }
 .pgrid { display: grid; gap: 22px; align-items: center; padding-top: 10px; }
 @media (min-width: 900px) { .pgrid { grid-template-columns: 5fr 7fr; gap: 54px; } }
 .bignum { font: italic 700 clamp(96px, 21vw, 250px)/.86 var(--serif); letter-spacing: -.045em; margin: 0; position: relative; display: inline-block; }
@@ -159,6 +161,14 @@
 .pprog i { width: 28px; height: 4px; border-radius: 2px; background: var(--faint); transition: background .3s, width .3s; }
 .pprog i.on { background: var(--accent); width: 44px; }
 .perf.flat .pprog, .perf.flat .ptabs { display: none; }
+/* without JavaScript: both scenes as plain text, no controls and no (empty) charts */
+html:not(.js) .perf :is(.ptabs, .pprog, .toggle2, .bars) { display: none; }
+@media (min-width: 900px) {
+  html:not(.js) .pscenes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  html:not(.js) .pscene { grid-area: auto; margin-bottom: 0; }
+  html:not(.js) .pgrid { display: block; }
+  html:not(.js) .bignum { font-size: clamp(96px, 17vw, 200px); }
+}
 
 /* ---------- quote / why ---------- */
 .why { display: grid; gap: 28px; align-items: start; }
@@ -276,4 +286,4 @@
 .dbars text.bn.me { fill: var(--ink); }
 .dbars text.bv { fill: var(--ink); }
 .dbars text.bv.red { fill: var(--accent); }
-#fast.sec2 { padding-top: 0; }
+#fast.sec2 { padding-block: 0 clamp(56px, 10vw, 120px); }
