@@ -2,7 +2,6 @@
    footer, buttons and the draw / write-in / fade vocabulary. Everything here is new components only. */
 
 .sec2 { padding-block: clamp(56px, 10vw, 120px) 0; position: relative; }
-.eyebrow { font: 700 12px var(--round); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .lede2 { font-size: clamp(18px, 2.2vw, 21px); max-width: 38ch; color: var(--ink); }
 .pill { display: inline-block; font: 700 12px var(--round); border: 2px solid var(--ink); border-radius: 99px; padding: 2px 10px; background: var(--card); }
 
@@ -13,9 +12,6 @@
 .hero2 h1 .red { color: var(--accent); }
 .hero2 .sub { max-width: 34ch; }
 .hero2 .cta { margin-top: 22px; }
-.hero2 .meta { margin-top: 18px; font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.hero2 .meta span::before { content: "·"; margin-right: 14px; color: var(--accent); font-weight: 900; }
-.hero2 .meta span:first-child::before { content: none; margin: 0; }
 @media (min-width: 980px) { .hero2 .wrap { grid-template-columns: 5fr 6fr; gap: 40px; } }
 .threads { position: relative; width: 100%; }
 .threads svg.tg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: grab; }
@@ -200,7 +196,7 @@ html:not(.js) .perf :is(.ptabs, .pprog, .toggle2, .bars) { display: none; }
 .stamp2 .cta { margin-top: 18px; }
 
 /* ---------- home ---------- */
-.prods { display: grid; gap: 38px 34px; margin-top: 30px; }
+.prods { display: grid; gap: 38px 34px; }
 @media (min-width: 860px) { .prods { grid-template-columns: 1fr 1fr; } }
 .prod { display: grid; gap: 14px; padding: 22px 22px 24px; text-decoration: none; color: var(--ink); transition: transform .2s var(--pen); }
 .prod:hover { transform: translate(-3px, -3px); color: var(--ink); }
@@ -212,12 +208,6 @@ html:not(.js) .perf :is(.ptabs, .pprog, .toggle2, .bars) { display: none; }
 .prod b.go { font-weight: 800; }
 .prod .stat { font: italic 700 26px/1.1 var(--serif); }
 .prod .stat span { color: var(--accent); }
-.vals { display: grid; gap: 22px 26px; margin-top: 26px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .vals { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .vals { grid-template-columns: repeat(4, 1fr); } }
-.vals > div { padding: 18px 18px 16px; }
-.vals h3 { font-size: 22px; margin: 0 0 4px; }
-.vals p { margin: 0; font-size: 15px; color: var(--ink-2); }
 
 .mock-banner { position: sticky; top: 0; z-index: 80; background: var(--accent); color: #fff; text-align: center; font: 700 13px var(--round); padding: 6px 10px; }
 .mock-banner a { color: #fff; }
@@ -266,15 +256,15 @@ html:not(.js) .perf :is(.ptabs, .pprog, .toggle2, .bars) { display: none; }
 .shots .ph { position: absolute; right: 0; bottom: 0; width: 30%; display: block; transform: rotate(3deg); transition: transform .25s var(--pen); }
 .shots .ph:hover { transform: rotate(1deg) translateY(-4px); }
 .shots .ph img { display: block; width: 100%; height: auto; border-radius: 18px; }
-.shots figcaption { position: absolute; left: 4%; bottom: 1%; font-size: 20px; color: var(--ink-2); }
+/* the picture has light paper baked in around the phone: on dark, show the phone alone */
+@media (prefers-color-scheme: dark) { .shots .ph img { border-radius: 0; clip-path: inset(.5% 2.9% 2.1% 1.4% round 14% / 6.8%); } }
 .hero3 .try-note { margin-top: 4px; }
 @media (max-width: 700px) { .aw-stage + .tour::before { content: "Tip: it’s the full window, scaled down. It’s more fun on a bigger screen."; font-size: 14px; color: var(--ink-2); } }
 
 .real img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
 /* QA fixes */
-.vals ~ .cta { margin-top: 28px; }
-.vals ~ .small, .stamp2 ~ .small { margin-top: 22px; }
+.stamp2 ~ .small { margin-top: 22px; }
 .term [data-line] { white-space: pre; }
 @media (max-width: 420px) { header.site nav ul { gap: 4px 12px; } header.site nav a { font-size: 14px; } }
 @media (prefers-color-scheme: dark) { img[src$="browser-mark.svg"] { filter: invert(1) hue-rotate(180deg) saturate(1.4); } }
@@ -287,3 +277,45 @@ html:not(.js) .perf :is(.ptabs, .pprog, .toggle2, .bars) { display: none; }
 .dbars text.bv { fill: var(--ink); }
 .dbars text.bv.red { fill: var(--accent); }
 #fast.sec2 { padding-block: 0 clamp(56px, 10vw, 120px); }
+
+/* ---------- the iPhone apps, in beta ---------- */
+.inbeta { display: inline-block; font: 800 14px/1 var(--round); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); border: 2.5px solid var(--accent); border-radius: 9px 7px 10px 6px; padding: 6px 9px 5px; transform: rotate(-5deg); white-space: nowrap; }
+h2 .inbeta { font-size: 18px; vertical-align: middle; margin-left: 14px; position: relative; top: -6px; }
+.phone { position: relative; isolation: isolate; display: block; width: 236px; border: 3px solid var(--ink); border-radius: 36px; padding: 5px; }
+.phone::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 33px; background: var(--card); }
+.phone::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: 36px; background: var(--checker); transform: translate(6px, 6px); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.prod .stat, .pb p { text-wrap: balance; }
+.hero2 .news { margin: 20px 0 0; font-size: 21px; }
+.hero2 .news a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.hero2 .news svg { width: 26px; height: 30px; flex: none; }
+.duo2 { display: grid; gap: 64px 40px; margin-top: 40px; }
+@media (min-width: 860px) { .duo2 { grid-template-columns: 1fr 1fr; } }
+.pb { display: grid; justify-items: start; grid-template-columns: 236px 1fr; gap: 34px; align-items: center; }
+.pb .phone { transform: rotate(-2deg); transition: transform .25s var(--pen); }
+.pb:nth-child(2) .phone { transform: rotate(2deg); }
+.pb:hover .phone { transform: none; }
+.pb .ic { display: block; width: 52px; height: 56px; margin-bottom: 14px; }
+.pb h3 { font-size: 32px; margin: 0 0 8px; }
+.pb p { margin: 0; max-width: 26ch; }
+.pb .needs { font-size: 14px; color: var(--ink-2); margin-top: 18px; }
+.pb .btn { margin-top: 20px; }
+.prods .prod { grid-template-rows: auto auto auto 1fr; align-content: start; }
+.prods .prod .go { align-self: end; }
+.hero3 .alsoon { margin: 20px 0 0; display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.hero3 .alsoon .inbeta { font-size: 12px; border-width: 2px; padding: 5px 7px 4px; }
+@media (max-width: 600px) { h2 .inbeta { margin-left: 8px; font-size: 15px; top: -4px; } }
+@media (max-width: 479px) {
+  h2 .inbeta { display: table; margin: 12px 0 14px; top: 0; }
+  .duo2 { gap: 48px; }
+  .pb { grid-template-columns: 148px 1fr; gap: 22px; }
+  .pb .phone { width: 148px; border-width: 2.5px; border-radius: 25px; padding: 3px; }
+  .pb .phone::before { border-radius: 25px; }
+  .pb .phone::after { border-radius: 23px; }
+  .pb .phone img { border-radius: 20px; }
+  .pb .ic { width: 40px; height: 40px; margin-bottom: 8px; }
+  .pb h3 { font-size: 26px; }
+  .pb .btn { padding: 14px 16px; margin-top: 16px; }
+  .pb .needs { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pb .phone { transition: none; } }

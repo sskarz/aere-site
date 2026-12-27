@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy: Aere Browser and Aere Agents for iPhone</title>
+  <meta name="description" content="Privacy for the beta versions of Aere Browser and Aere Agents for iPhone: no accounts, no analytics, no ads.">
+  <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=20261222a">
+  <script>
+    (function (d) {
+      var h = d.documentElement; h.classList.add('js');
+      try { if (sessionStorage.getItem('aere-wipe')) h.classList.add('wipe-in'); } catch (e) {}
+      setTimeout(function () { if (!window.__aere) h.classList.remove('js', 'wipe-in'); }, 2500);
+    })(document);
+  </script>
+  <script src="site.js?v=20261217b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="chk" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect class="chk" width="1.5" height="1.5"/><rect class="chk" x="1.5" y="1.5" width="1.5" height="1.5"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Aere home"><img src="assets/mark.svg" alt="" width="30" height="30"><span>Aere</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="keyboard/#how">How it works</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="https://discord.gg/uMwEbeAF6b" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <div class="paper sheet scene">
+        <article>
+          <h1>Privacy</h1>
+          <p class="meta">Effective date: December 27, 2026<br>
+          Applies to the beta versions of Aere Browser and Aere Agents for iPhone, published by Sanskar Thapa ("we", "us").</p>
+          <p class="meta">Aere Keyboard has <a href="privacy.html">its own page</a>.</p>
+
+          <h2 id="both">Both apps</h2>
+          <p>We have no accounts, no analytics, no ads and no servers that your browsing or your chats pass through. The apps contain no tracking or crash-reporting tools. We don't collect data, so we can't sell or share it.</p>
+
+          <h2 id="browser">Aere Browser</h2>
+          <ul>
+            <li><strong>On your iPhone:</strong> open tabs, History, sign-ins, cookies and downloads. Clear them in Settings.</li>
+            <li><strong>In your own iCloud, if you turn on Sync:</strong> Spaces, pinned tabs, folders, Favorites, notes, Reading List, highlights, your search choices, and a list of your open tabs for your other devices. The contents are encrypted fields in your private iCloud database. We can't see them.</li>
+            <li><strong>Private tabs</strong> are never written down, synced or added to History. They are gone when you close them or the app.</li>
+            <li><strong>Websites you visit</strong> get what any browser sends them, such as your IP address, and handle it under their own policies.</li>
+            <li><strong>Search:</strong> what you search goes to the search engine you chose. So does what you type, for suggestions, unless it looks like an address, an email address, a long number or a password. Turn it off in Settings.</li>
+            <li><strong>Ask AI</strong> opens the site of the AI service you chose with your question.</li>
+            <li><strong>Ad and tracker blocking rules</strong> are downloaded from GitHub, and site icons from the sites themselves (Google's apps' icons from Google). These requests carry no cookies. GitHub, like any server, sees your IP address.</li>
+            <li><strong>Sorting tabs and translating pages</strong> use Apple's models on your iPhone.</li>
+            <li><strong>Camera, microphone and location</strong> are used only for a site you allow. <strong>Photos:</strong> only to save a picture you choose. <strong>Local network:</strong> to open devices such as your router. <strong>Face ID:</strong> to unlock private tabs.</li>
+          </ul>
+
+          <h2 id="agents">Aere Agents</h2>
+          <ul>
+            <li>It connects <strong>straight to your own Mac</strong>, over your local network or your own Tailscale network, encrypted. Nothing passes through us.</li>
+            <li><strong>Your chats, projects and files</strong> stay on your Mac. The app shows them while it is connected. Messages, photos and files you send go to your Mac.</li>
+            <li><strong>The agents on your Mac</strong>, such as Claude Code or Codex, send what they need to the companies that make them, under those companies' policies.</li>
+            <li><strong>On your iPhone:</strong> the keys to your Macs, in the keychain of this device only, your settings, and messages you haven't sent yet.</li>
+            <li><strong>Signing an agent in</strong> opens that company's own page. The sign-in stays on your Mac.</li>
+            <li><strong>Camera:</strong> to scan the setup code and take photos you send. <strong>Local network:</strong> to find your Mac. <strong>Face ID:</strong> to confirm it's you before something is allowed on your Mac.</li>
+          </ul>
+
+          <h2 id="testflight">TestFlight</h2>
+          <p>The betas come through Apple's TestFlight. Apple gives us crash reports, feedback you send, and details such as your device and iOS version, under Apple's terms.</p>
+
+          <h2 id="delete">Delete</h2>
+          <p>Deleting an app deletes what it kept on your iPhone. What Sync put in your iCloud stays there until you delete it.</p>
+
+          <h2 id="children">Children</h2>
+          <p>We don't collect personal information from anyone, including children under 13 (or the equivalent age in your country).</p>
+
+          <h2 id="changes">Changes</h2>
+          <p>If the apps' handling of data changes, we'll update this page and its effective date before the change ships.</p>
+
+          <h2 id="contact">Contact</h2>
+          <p>Sanskar Thapa<br>
+          Email: <a href="mailto:sanskar1016pro@outlook.com">sanskar1016pro@outlook.com</a></p>
+        </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Aere home"><img src="assets/mark.svg" alt="" width="26" height="26"><span>Aere</span></a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="https://discord.gg/uMwEbeAF6b" target="_blank" rel="noopener noreferrer">Discord</a></li>
+      </ul>
+    </nav>
+    <small>&copy; 2026 Sanskar Thapa. iPhone and App Store are trademarks of Apple Inc.</small>
+  </div>
+</footer>
+</body>
+</html>
