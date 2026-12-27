@@ -66,8 +66,7 @@
   function build(svg, L) {
     const { win: W, cue: C, ph: P, bar: B } = L, id = svg.id;
     const segs = [];
-    svg.innerHTML = `<defs><pattern id="chk2" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H2V2H0ZM2 2H4V4H2Z" fill="var(--ink)"/></pattern>
-      <clipPath id="${id}w"><rect x="${W.x}" y="${W.y}" width="${W.w}" height="${W.h}" rx="${W.r}"/></clipPath><clipPath id="${id}p"><rect x="${W.px}" y="${W.py}" width="${W.pw}" height="${W.ph}" rx="${W.pr}"/></clipPath><clipPath id="${id}f"><rect x="0" y="-200" width="430" height="530"/></clipPath></defs>`;
+    svg.innerHTML = `<defs><clipPath id="${id}w"><rect x="${W.x}" y="${W.y}" width="${W.w}" height="${W.h}" rx="${W.r}"/></clipPath><clipPath id="${id}p"><rect x="${W.px}" y="${W.py}" width="${W.pw}" height="${W.ph}" rx="${W.pr}"/></clipPath><clipPath id="${id}f"><rect x="0" y="-200" width="430" height="530"/></clipPath></defs>`;
     const under = (x1, x2, y) => `<path class="i r under" pathLength="1" d="${line([[x1, y], [x2, y - 2]], 3, 1.2)}"/>`;
     const link = (href, label) => { const a = document.createElementNS(NS, 'a'); a.setAttribute('href', href); a.setAttribute('aria-label', label); svg.append(a); return a; };
     const main = d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'i main'); p.setAttribute('d', d); svg.append(p); return p; };
@@ -114,6 +113,10 @@
     // the red caret: it draws the line, then stands at its end
     const bar = el(`<g class="tip"><rect class="redink" x="${-B.w / 2}" y="${-B.h / 2}" width="${B.w}" height="${B.h}" rx="1.5"/></g>`, svg);
     const order = [[grounds[0]], [wo, a1], [grounds[1]], [co, a2, tilt], [grounds[2]], [po, a3], [grounds[3]]];
+    // Cue as he stands before he wakes up
+    tilt.setAttribute('transform', 'rotate(-5 0 96)');
+    tilt.querySelectorAll('.eye').forEach((e, i) => e.setAttribute('transform', `translate(${i ? 15 : -15} 44)`));
+    tilt.querySelectorAll('.gl').forEach(g => g.setAttribute('transform', 'translate(2.6 -4)'));
     return { svg, a1, a2, a3, bar, B, W, order, tilt };
   }
   function side(W) {
@@ -208,7 +211,7 @@
 
     // the keyboard hears, strikes the fillers and sends it clean
     const um = svg.querySelector('.um'), strike = svg.querySelector('.strike'), bub = svg.querySelector('.bubble'), mic = svg.querySelector('.mic'), SAY = 'um so, meet at six', wait = ms => new Promise(r => setTimeout(r, ms));
-    const cross = () => { const n = um.parentNode.getSubStringLength(0, 6); strike.setAttribute('d', line([[18, 87], [20 + n + 2, 85]], 5, 1.2)); };
+    const cross = () => { if (!um.parentNode.getNumberOfChars()) return; const n = um.parentNode.getSubStringLength(0, 6); strike.setAttribute('d', line([[18, 87], [20 + n + 2, 85]], 5, 1.2)); };
     if (calm) { um.textContent = SAY; cross(); strike.classList.add('on'); bub.classList.add('on'); return; }
     (async () => { for (;;) {
       if (!shown()) { await wait(500); continue; }
