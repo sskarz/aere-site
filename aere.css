@@ -293,7 +293,6 @@ h2 .inbeta { font-size: 18px; vertical-align: middle; margin-left: 14px; positio
 .pb .ic { display: block; width: 52px; height: 56px; margin-bottom: 14px; }
 .pb h3 { font-size: 32px; margin: 0 0 8px; }
 .pb p { margin: 0; max-width: 26ch; }
-.opens { margin: 14px 0 0; color: var(--ink-2); }
 .pb .needs { font-size: 14px; color: var(--ink-2); margin-top: 18px; }
 .pb .btn { margin-top: 20px; }
 .hero3 .alsoon { margin: 20px 0 0; display: flex; align-items: center; gap: 12px; font-weight: 600; }
