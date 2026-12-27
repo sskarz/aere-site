@@ -290,7 +290,7 @@ h2 .inbeta { font-size: 18px; vertical-align: middle; margin-left: 14px; positio
 .hero2 .news a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .hero2 .news svg { width: 26px; height: 30px; flex: none; }
 .duo2 { display: grid; gap: 64px 40px; margin-top: 40px; }
-@media (min-width: 860px) { .duo2 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .duo2 { grid-template-columns: 1fr 1fr; } }
 .pb { display: grid; justify-items: start; grid-template-columns: 236px 1fr; gap: 34px; align-items: center; }
 .pb .phone { transform: rotate(-2deg); transition: transform .25s var(--pen); }
 .pb:nth-child(2) .phone { transform: rotate(2deg); }
@@ -318,4 +318,5 @@ h2 .inbeta { font-size: 18px; vertical-align: middle; margin-left: 14px; positio
   .pb .btn { padding: 14px 16px; margin-top: 16px; }
   .pb .needs { margin-top: 14px; }
 }
+@media (max-width: 350px) { .pb { grid-template-columns: 120px 1fr; } .pb .phone { width: 120px; } }
 @media (prefers-reduced-motion: reduce) { .pb .phone { transition: none; } }
