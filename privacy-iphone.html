@@ -60,7 +60,7 @@
           <h2 id="browser">Aere Browser</h2>
           <ul>
             <li><strong>On your iPhone:</strong> open tabs, History, sign-ins, cookies, downloads and what you save. Clear History, cookies and website data in Settings, for each profile. Delete downloads in the Library. Your iPhone's own backup can include History, tabs and notes.</li>
-            <li><strong>In your own iCloud, if you turn on Sync:</strong> Spaces, pinned tabs, folders, Favorites, notes, Reading List, highlights, your search choices, and this iPhone's name with a list of its open tabs, for your other devices. The contents are encrypted fields in your private iCloud database. We can't see them.</li>
+            <li><strong>In your own iCloud, if you turn on Sync:</strong> profiles, Spaces, pinned tabs, folders, Favorites, notes, Reading List, highlights, your search choices, Flight Paths, and this iPhone's name with a list of its open tabs, for your other devices. The contents are encrypted fields in your private iCloud database. We can't see them.</li>
             <li><strong>Private tabs</strong> are never synced or added to History, and are gone when you close them or the app. A file you download there is kept only for the moment.</li>
             <li><strong>Websites you visit</strong> get what any browser sends them, such as your IP address, and handle it under their own policies.</li>
             <li><strong>Search:</strong> what you search goes to the search engine you chose. So does what you type, for suggestions, unless it looks like an address, an email address, a long number or a password. Turn it off in Settings.</li>
@@ -68,6 +68,7 @@
             <li><strong>Ad and tracker blocking rules</strong> are downloaded from GitHub, and site icons from the sites themselves (Google's apps' icons from Google). These requests carry no cookies. GitHub, like any server, sees your IP address.</li>
             <li><strong>Feed folders</strong> ask the feed's site, or GitHub, for news about every half hour while the app is open.</li>
             <li><strong>Handoff</strong> offers the page on screen to your other Apple devices, never a private tab. Turn it off in iOS Settings.</li>
+            <li><strong>Spotlight:</strong> if you turn it on, iOS's search on this iPhone finds your pinned tabs, Favorites and notes by name.</li>
             <li><strong>Fraud warnings:</strong> iOS may check addresses for known fraud, under Apple's terms.</li>
             <li><strong>Sorting tabs, translating pages and asking about a page</strong> use Apple's models on your iPhone.</li>
             <li><strong>Camera, microphone and location</strong> are used only for a site you allow. <strong>Photos:</strong> only to save a picture you choose. <strong>Local network:</strong> to open devices such as your router. <strong>Face ID:</strong> to unlock private tabs.</li>
@@ -75,12 +76,12 @@
 
           <h2 id="agents">Aere Agents</h2>
           <ul>
-            <li>It connects <strong>straight to your own Mac</strong>, over your local network or your own Tailscale network, encrypted. Nothing passes through us.</li>
-            <li><strong>Your chats, projects and files</strong> live on your Mac. The iPhone keeps the lists of projects, chats and what agents made, so you can see them offline, but not the conversations. Messages, photos and files you send go to your Mac.</li>
+            <li>It connects <strong>straight to your own Mac</strong>, over your local network or your own Tailscale network, encrypted. Tailscale may relay it, still encrypted. Nothing passes through us.</li>
+            <li><strong>Your chats, projects and files</strong> live on your Mac. The iPhone keeps the lists of projects, chats and what agents made, so you can see them offline. A chat's name can be your first message. It doesn't keep the conversations, except a few messages you had to send again. Messages, photos and files you send go to your Mac.</li>
             <li><strong>The agents on your Mac</strong>, such as Claude Code or Codex, send what they need to the companies that make them, under those companies' policies.</li>
             <li><strong>Pages your agents make</strong> can load code and fonts from public services such as jsDelivr and Google Fonts, and a web video you play comes from its site. Those see your IP address.</li>
-            <li><strong>On your iPhone:</strong> the keys to your Macs, in the keychain of this device only, your Macs' names and addresses, those lists, your settings, and messages, photos and files you haven't sent yet.</li>
-            <li><strong>Signing an agent in</strong> opens that company's own page. The sign-in stays on your Mac.</li>
+            <li><strong>On your iPhone:</strong> the keys to your Macs, in the keychain of this device only, your Macs' names and addresses, those lists, your settings, and messages, photos and files you haven't sent yet. Your iPhone's own backup can include these, but not the keys.</li>
+            <li><strong>Signing an agent in</strong> opens that company's own page. The agent's sign-in is kept on your Mac. The page opens in Safari's window, so Safari may keep you signed in to that site.</li>
             <li><strong>Camera:</strong> to scan the setup code and take photos you send. <strong>Local network:</strong> to find your Mac. <strong>Face ID:</strong> to confirm it's you before something is allowed on your Mac.</li>
           </ul>
 

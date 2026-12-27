@@ -6,13 +6,75 @@
 .pill { display: inline-block; font: 700 12px var(--round); border: 2px solid var(--ink); border-radius: 99px; padding: 2px 10px; background: var(--card); }
 
 /* ---------- hero with the thread art ---------- */
-.hero2 { padding-block: clamp(28px, 6vw, 72px) 0; }
-.hero2 .wrap { display: grid; gap: 18px; align-items: center; }
-.hero2 h1 { font-size: clamp(42px, 7vw, 82px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 .3em; }
-.hero2 h1 .red { color: var(--accent); }
-.hero2 .sub { max-width: 34ch; }
-.hero2 .cta { margin-top: 22px; }
-@media (min-width: 980px) { .hero2 .wrap { grid-template-columns: 5fr 6fr; gap: 40px; } }
+/* The top of the home page: Aere's mark, unrolled. Its scribble runs on as one line, and the products stand on it. */
+.crown { padding-block: clamp(20px, 4vw, 48px) 0; text-align: center; }
+.crown h1 { font-size: clamp(46px, 6.1vw, 92px); line-height: 1.02; letter-spacing: -.025em; margin: 0; }
+.crown h1 .red { color: var(--accent); }
+@media (min-width: 860px) { .crown h1 br { display: none; } }
+.inkline { position: relative; margin: clamp(4px, 1vw, 14px) auto 0; max-width: 1640px; }
+.inkline svg { display: block; width: 100%; height: auto; overflow: visible; }
+.inkline .narrow { display: none; }
+@media (max-width: 720px) { .inkline .wide { display: none; } .inkline .narrow { display: block; } }
+
+.inkline { --peach: #EE9C82; --blue: #A9C7EE; --green: #A6D8A8; --sand: #F2D487; --pen-ink: #151515; }
+.inkline .i { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.inkline .main { stroke-width: 5.5; }
+.inkline .thin { stroke-width: 2.2; }
+.inkline .k { stroke: var(--pen-ink); }
+.inkline .r { stroke: var(--accent); }
+.inkline .card { fill: var(--card); }
+.inkline .sh { fill: url(#chk2); }
+.inkline .redink { fill: var(--accent); }
+.inkline .in { opacity: 0; transition: opacity .5s ease; }
+.inkline .in.on { opacity: 1; }
+.inkline .flood { transform: scaleY(0); transform-origin: 50% 100%; transform-box: fill-box; transition: transform .7s var(--pen), fill .7s ease; }
+.inkline .on .flood { transform: none; }
+
+.inkline a { cursor: pointer; text-decoration: none; }
+.inkline a:focus { outline: none; }
+.inkline a .lift { transition: transform .3s var(--pen); }
+.inkline a:hover .lift, .inkline a:focus-visible .lift { transform: translateY(-7px); }
+.inkline a text.name { font: italic 800 31px var(--serif); letter-spacing: -.01em; fill: var(--ink); }
+.inkline a .under { stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; transition: stroke-dashoffset .35s var(--pen); }
+.inkline a:hover .under, .inkline a:focus-visible .under { stroke-dashoffset: 0; }
+.inkline .stampb rect { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.inkline .stampb text { font: 800 12px var(--round); letter-spacing: .09em; fill: var(--accent); }
+
+/* the pages in the window */
+.inkline .pages { transition: transform .9s cubic-bezier(.55, .05, .15, 1); }
+.inkline .f { stroke: none; }
+.inkline .dotsp circle { stroke: var(--pen-ink); stroke-width: 2; transition: r .4s var(--pen); }
+.inkline .sun { animation: sun 9s ease-in-out infinite alternate; }
+.inkline .boat { animation: boat 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.inkline .waves { animation: waves 5s linear infinite; }
+.inkline .sway { animation: sway 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes sun { from { transform: translateY(16px); } to { transform: translateY(-8px); } }
+@keyframes boat { 0%, 100% { transform: rotate(-4deg) translateY(1px); } 50% { transform: rotate(4deg) translateY(-3px); } }
+@keyframes waves { to { transform: translateX(-28px); } }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg); } }
+
+/* the phone */
+.inkline .said { font: 700 17px var(--hand); fill: var(--ink); }
+.inkline .sent { font: 600 15px var(--round); fill: var(--pen-ink); }
+.inkline .strike { stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; transition: stroke-dashoffset .4s var(--pen); }
+.inkline .strike.on { stroke-dashoffset: 0; }
+.inkline .bubble { opacity: 0; transform: translateY(12px) scale(.92); transform-box: fill-box; transform-origin: 100% 100%; transition: opacity .25s, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.inkline .bubble.on { opacity: 1; transform: none; }
+.inkline .key { fill: var(--card); stroke: var(--ink); stroke-width: 1.7; }
+.inkline .ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.inkline .hears .ring { animation: ring 1.3s ease-out infinite; }
+.inkline .hears .ring + .ring { animation-delay: .45s; }
+@keyframes ring { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(2); } }
+.inkline .blinks { animation: blinks 1.15s steps(1) infinite; }
+@keyframes blinks { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .18; } }
+
+@media (prefers-color-scheme: dark) { .inkline { --peach: #D98469; --blue: #86A9D8; --green: #83BB88; --sand: #D9B963; } }
+.inkline .narrow .main { stroke-width: 4.2; }
+.inkline .narrow .i:not(.main):not(.thin):not([style]) { stroke-width: 2.4; }
+html:not(.js) .inkline { display: none; }
+.inkline.rest *, .inkline .rest * { animation-play-state: paused !important; }
+.inkline .glyph { stroke-width: 1.3; }
+@media (prefers-reduced-motion: reduce) { .inkline *, .inkline { animation: none !important; transition: none !important; } }
 .threads { position: relative; width: 100%; }
 .threads svg.tg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: grab; }
 .threads svg.tg:active { cursor: grabbing; }
@@ -249,15 +311,6 @@ html:not(.js) .perf :is(.ptabs, .pprog, .toggle2, .bars) { display: none; }
 .also h3 { font-size: 20px; margin: 0 0 4px; }
 .also p { margin: 0; font-size: 15px; color: var(--ink-2); }
 
-/* home: real screenshots of both apps */
-.shots { position: relative; margin: 0; padding: 0 9% 12% 0; }
-.shots .mac { display: block; }
-.shots .mac img { display: block; width: 100%; height: auto; }
-.shots .ph { position: absolute; right: 0; bottom: 0; width: 30%; display: block; transform: rotate(3deg); transition: transform .25s var(--pen); }
-.shots .ph:hover { transform: rotate(1deg) translateY(-4px); }
-.shots .ph img { display: block; width: 100%; height: auto; border-radius: 18px; }
-/* the picture has light paper baked in around the phone: on dark, show the phone alone */
-@media (prefers-color-scheme: dark) { .shots .ph img { border-radius: 0; clip-path: inset(.5% 2.9% 2.1% 1.4% round 14% / 6.8%); } }
 .hero3 .try-note { margin-top: 4px; }
 @media (max-width: 700px) { .aw-stage + .tour::before { content: "Tip: it’s the full window, scaled down. It’s more fun on a bigger screen."; font-size: 14px; color: var(--ink-2); } }
 
@@ -286,9 +339,6 @@ h2 .inbeta { font-size: 18px; vertical-align: middle; margin-left: 14px; positio
 .phone::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: 36px; background: var(--checker); transform: translate(6px, 6px); }
 .phone img { display: block; width: 100%; height: auto; border-radius: 28px; }
 .prod .stat, .pb p { text-wrap: balance; }
-.hero2 .news { margin: 20px 0 0; font-size: 21px; }
-.hero2 .news a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.hero2 .news svg { width: 26px; height: 30px; flex: none; }
 .duo2 { display: grid; gap: 64px 40px; margin-top: 40px; }
 @media (min-width: 980px) { .duo2 { grid-template-columns: 1fr 1fr; } }
 .pb { display: grid; justify-items: start; grid-template-columns: 236px 1fr; gap: 34px; align-items: center; }
@@ -298,6 +348,7 @@ h2 .inbeta { font-size: 18px; vertical-align: middle; margin-left: 14px; positio
 .pb .ic { display: block; width: 52px; height: 56px; margin-bottom: 14px; }
 .pb h3 { font-size: 32px; margin: 0 0 8px; }
 .pb p { margin: 0; max-width: 26ch; }
+.opens { margin: 14px 0 0; color: var(--ink-2); }
 .pb .needs { font-size: 14px; color: var(--ink-2); margin-top: 18px; }
 .pb .btn { margin-top: 20px; }
 .prods .prod { grid-template-rows: auto auto auto 1fr; align-content: start; }
